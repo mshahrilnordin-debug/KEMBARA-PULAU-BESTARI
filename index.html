@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#E0F7FA" />
+  <title>Kembara Pulau Bestari — Aplikasi Tablet & Web 90 Permainan 3M (5–7 Tahun)</title>
+  <!-- PWA Manifest Inline untuk Pembungkusan APK Universal -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Kembara Pulau Bestari","short_name":"Pulau Bestari","start_url":".","display":"fullscreen","orientation":"any","background_color":"#E0F7FA","theme_color":"#38BDF8"}' />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input[type="text"], input[type="number"] {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #E0F7FA 0%, #FFFDE7 55%, #E8F5E9 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      color: #1E293B;
+      padding-top: env(safe-area-inset-top);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Tablet & Web Adaptive Layout Helpers */
+    .app-shell {
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Bottom Dock for Tablet & Mobile Touch Ergonomics */
+    .tablet-bottom-dock {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 1024px) {
+      .has-bottom-dock {
+        padding-bottom: 1.5rem;
+      }
+    }
+    @media (max-width: 1023px) {
+      .has-bottom-dock {
+        padding-bottom: 5.5rem;
+      }
+    }
+
+    /* Tactile 3D Kid-Friendly Buttons */
+    .btn-toy {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.16);
+    }
+    .btn-toy:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      box-shadow: 0 6px 0 #B45309;
+      color: #451A03;
+    }
+    .btn-amber:active { box-shadow: 0 2px 0 #B45309; }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      box-shadow: 0 6px 0 #075985;
+      color: #FFFFFF;
+    }
+    .btn-sky:active { box-shadow: 0 2px 0 #075985; }
+
+    .btn-rose {
+      background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+      box-shadow: 0 6px 0 #9F1239;
+      color: #FFFFFF;
+    }
+    .btn-rose:active { box-shadow: 0 2px 0 #9F1239; }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+      box-shadow: 0 6px 0 #065F46;
+      color: #FFFFFF;
+    }
+    .btn-emerald:active { box-shadow: 0 2px 0 #065F46; }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #C084FC 0%, #9333EA 100%);
+      box-shadow: 0 6px 0 #581C87;
+      color: #FFFFFF;
+    }
+    .btn-purple:active { box-shadow: 0 2px 0 #581C87; }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes bounceHappy {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.15) rotate(-6deg); }
+      60% { transform: scale(1.15) rotate(6deg); }
+    }
+    .animate-happy {
+      animation: bounceHappy 0.65s ease-in-out;
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+    .animate-shake {
+      animation: shakeGentle 0.4s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Tracing Canvas */
+    #traceCanvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen has-bottom-dock">
+
+  <!-- TOP NAVIGATION BAR (ADAPTIVE WEB DESKTOP + TABLET HEADER) -->
+  <header id="mainTopHeader" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-sky-200 px-3 sm:px-6 lg:px-8 py-2.5 shadow-sm">
+    <div class="app-shell flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand / Home Button -->
+      <button onclick="goHome()" class="flex items-center gap-2.5 sm:gap-3 bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 px-3.5 sm:px-4 py-2 rounded-2xl transition active:scale-95 shrink-0">
+        <span class="text-2xl sm:text-3xl">🏝️</span>
+        <div class="text-left">
+          <div class="font-display font-bold text-base sm:text-xl text-amber-900 leading-tight">Pulau Bestari</div>
+          <div class="text-[11px] font-bold text-amber-700 hidden sm:block">Aplikasi Tablet & Web • 90 Permainan 3M</div>
+        </div>
+      </button>
+
+      <!-- Desktop Web Primary Nav Tabs -->
+      <nav class="hidden lg:flex items-center gap-2 bg-slate-100/90 p-1.5 rounded-2xl border-2 border-slate-200">
+        <button onclick="goHome()" id="webNav-home" class="web-nav-btn px-4 py-2 rounded-xl font-display font-bold text-sm flex items-center gap-2 bg-white text-sky-900 shadow-sm">
+          <span>🗺️</span><span>Peta Pulau</span>
+        </button>
+        <button onclick="openPetRoom()" id="webNav-pet" class="web-nav-btn px-4 py-2 rounded-xl font-display font-bold text-sm flex items-center gap-2 text-slate-600 hover:bg-white/70">
+          <span id="webNavPetEmoji">🦌</span><span id="webNavPetName">Bilik Kiko</span>
+        </button>
+        <button onclick="openStickerBook()" id="webNav-stickers" class="web-nav-btn px-4 py-2 rounded-xl font-display font-bold text-sm flex items-center gap-2 text-slate-600 hover:bg-white/70">
+          <span>📘</span><span>Buku Pelekat</span>
+        </button>
+        <button onclick="openPetSelectorPage()" class="px-4 py-2 rounded-xl font-display font-bold text-sm flex items-center gap-2 text-amber-800 hover:bg-amber-100/80">
+          <span>🐾</span><span>100 Haiwan</span>
+        </button>
+      </nav>
+
+      <!-- Star Counter & Utility Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Offline / Tablet Sync Status Pill -->
+        <div id="cloudStatusBadge" onclick="openParentLock()" class="cursor-pointer hidden sm:flex items-center gap-1.5 bg-slate-100 border-2 border-slate-300 px-3 py-1.5 rounded-full text-xs font-extrabold text-slate-700" title="Status Simpanan Tablet">
+          <span id="cloudStatusDot">🟢</span>
+          <span id="cloudStatusText">Disimpan di Tablet ✓</span>
+        </div>
+
+        <!-- Star Wallet -->
+        <div class="flex items-center gap-1.5 bg-yellow-300 border-2 border-yellow-500 px-3.5 sm:px-4 py-1.5 rounded-full shadow-inner">
+          <span class="text-xl sm:text-2xl">⭐</span>
+          <span id="starCountDisplay" class="font-display font-bold text-lg sm:text-xl text-yellow-950">0</span>
+        </div>
+
+        <!-- Fullscreen Toggle -->
+        <button id="fullscreenBtn" onclick="toggleFullscreenMode()" class="btn-toy bg-indigo-100 hover:bg-indigo-200 border-2 border-indigo-300 p-2.5 rounded-2xl text-lg sm:text-xl text-indigo-900" title="Skrin Penuh Tablet / Web">
+          ⛶
+        </button>
+
+        <!-- Audio Toggle -->
+        <button id="audioToggleBtn" onclick="toggleAudio()" class="btn-toy btn-sky p-2.5 rounded-2xl text-lg sm:text-xl" title="Bunyi & Suara">
+          🔊
+        </button>
+
+        <!-- Parent Lock Button -->
+        <button onclick="openParentLock()" class="bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 p-2.5 sm:px-3.5 rounded-2xl text-slate-700 font-bold text-sm flex items-center gap-1.5" title="Ruangan Ibu Bapa">
+          <span>🔒</span>
+          <span class="hidden xl:inline">Ibu Bapa</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen Time Timer Bar -->
+    <div id="screenTimerBar" class="hidden app-shell mt-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-1 flex items-center justify-between text-xs font-bold text-indigo-800">
+      <span>⏰ Had Masa Skrin Aktif</span>
+      <span id="screenTimerText">20:00</span>
+    </div>
+  </header>
+
+  <!-- MASCOT COMPANION BANNER -->
+  <section id="mascotBannerSection" class="app-shell w-full px-3 sm:px-6 lg:px-8 pt-3">
+    <div class="bg-white/95 border-4 border-amber-200 rounded-3xl p-3 sm:p-4 shadow-md flex items-center gap-3 sm:gap-5">
+      <div id="mascotAvatar" onclick="mascotGreet()" class="cursor-pointer shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-200 to-orange-300 border-4 border-amber-400 flex flex-col items-center justify-center relative shadow-sm animate-float">
+        <span id="mascotAccessoryTop" class="absolute -top-3 text-xl sm:text-2xl pointer-events-none"></span>
+        <span id="mascotMainEmoji" class="text-4xl sm:text-5xl">🦌</span>
+        <span id="mascotAccessoryBottom" class="absolute -bottom-2 text-lg pointer-events-none"></span>
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span id="mascotBadgeTitle" class="bg-amber-400 text-amber-950 text-xs sm:text-sm font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wide">Kiko Si Anak Kancil</span>
+          <span id="currentAgeBadge" class="bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Semua Umur (5–7 Tahun)</span>
+          <button onclick="openPetSelectorPage()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold px-2.5 py-0.5 rounded-full transition">
+            🔄 Tukar Haiwan
+          </button>
+        </div>
+        <p id="mascotSpeech" class="font-display font-semibold text-base sm:text-xl lg:text-2xl text-slate-800 leading-snug">
+          Hai kawan! Pilih pulau untuk mula mengembara dan kumpul 90 bintang!
+        </p>
+      </div>
+
+      <button onclick="repeatSpeech()" class="btn-toy btn-amber shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-2xl" title="Dengar Arahan Semula">
+        <span>🗣️</span>
+        <span class="text-[10px] font-extrabold uppercase tracking-tight">Ulang</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="appContainer" class="flex-1 app-shell w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6"></main>
+
+  <!-- TABLET & MOBILE TOUCH BOTTOM DOCK -->
+  <nav id="tabletBottomDock" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-sky-200 px-3 pt-2 tablet-bottom-dock shadow-[0_-6px_20px_rgba(0,0,0,0.08)]">
+    <div class="max-w-2xl mx-auto grid grid-cols-4 gap-2">
+      <button onclick="goHome()" id="dockBtn-home" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-sky-100 border-2 border-sky-400 text-sky-950 font-display font-bold text-xs sm:text-sm transition active:scale-95">
+        <span class="text-xl sm:text-2xl leading-none mb-0.5">🗺️</span>
+        <span>Peta Pulau</span>
+      </button>
+      <button onclick="openPetRoom()" id="dockBtn-pet" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-slate-50 border-2 border-slate-200 text-slate-700 font-display font-bold text-xs sm:text-sm transition active:scale-95">
+        <span id="dockPetEmoji" class="text-xl sm:text-2xl leading-none mb-0.5">🦌</span>
+        <span id="dockPetName" class="truncate max-w-full">Kiko</span>
+      </button>
+      <button onclick="openStickerBook()" id="dockBtn-stickers" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-slate-50 border-2 border-slate-200 text-slate-700 font-display font-bold text-xs sm:text-sm transition active:scale-95">
+        <span class="text-xl sm:text-2xl leading-none mb-0.5">📘</span>
+        <span>Pelekat</span>
+      </button>
+      <button onclick="openPetSelectorPage()" id="dockBtn-select" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-slate-50 border-2 border-slate-200 text-slate-700 font-display font-bold text-xs sm:text-sm transition active:scale-95">
+        <span class="text-xl sm:text-2xl leading-none mb-0.5">🐾</span>
+        <span>100 Haiwan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4 text-xs font-bold text-slate-500">
+    Kembara Pulau Bestari • Versi Aplikasi Tablet & Laman Sesawang (Pendidikan 3M Kanak-Kanak 5–7 Tahun)
+  </footer>
+
+  <!-- CELEBRATION MODAL -->
+  <div id="celebrationModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-amber-400 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl animate-pop">
+      <div class="text-6xl mb-2 animate-bounce">🎉🌟🎉</div>
+      <h2 class="font-display text-3xl font-bold text-amber-600 mb-1">Tahniah, Hebat!</h2>
+      <p id="celebrationText" class="text-slate-700 font-bold text-lg mb-4">Kamu berjaya menyelesaikan tahap ini!</p>
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl py-3 px-4 mb-5 flex items-center justify-center gap-3">
+        <span class="text-4xl">⭐</span>
+        <span class="font-display text-2xl font-bold text-amber-900">+1 Bintang Diperoleh!</span>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="closeCelebrationToMap()" class="btn-toy bg-slate-200 text-slate-800 font-display font-bold py-3 px-5 rounded-2xl text-lg flex-1">
+          🗺️ Peta Tahap
+        </button>
+        <button id="nextLevelBtn" onclick="goToNextLevel()" class="btn-toy btn-emerald font-display font-bold py-3 px-5 rounded-2xl text-lg flex-1">
+          Seterusnya ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARENT DASHBOARD & GATE MODAL -->
+  <div id="parentModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border-4 border-slate-300 rounded-3xl max-w-2xl w-full p-6 shadow-2xl animate-pop my-8 max-h-[90vh] overflow-y-auto">
+      <!-- Gate View -->
+      <div id="parentGateView" class="text-center">
+        <div class="text-5xl mb-2">🔐</div>
+        <h2 class="font-display text-2xl font-bold text-slate-800 mb-1">Ruangan Ibu Bapa & Guru</h2>
+        <p class="text-slate-600 text-sm mb-4">Sila jawab soalan matematik mudah ini untuk masuk:</p>
+        <div class="bg-slate-100 rounded-2xl p-4 mb-4 inline-block">
+          <span id="parentMathQuestion" class="font-display text-3xl font-bold text-indigo-700">12 + 7 = ?</span>
+        </div>
+        <div class="flex justify-center gap-3 mb-4">
+          <input id="parentMathInput" type="number" placeholder="Jawapan" class="border-2 border-slate-300 rounded-xl px-4 py-2 text-center font-display text-2xl w-36 focus:border-indigo-500 focus:outline-none" />
+          <button onclick="verifyParentGate()" class="btn-toy btn-sky px-6 py-2 rounded-xl font-display font-bold text-lg">Masuk</button>
+        </div>
+        <p id="parentGateError" class="text-rose-600 font-bold text-sm hidden mb-3">Jawapan kurang tepat, sila cuba lagi.</p>
+        <button onclick="closeParentModal()" class="text-slate-500 font-bold text-sm underline">Batal & Kembali Bermain</button>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="parentDashboardView" class="hidden">
+        <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3 mb-4">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-slate-800">📊 Laporan Kemajuan & Tetapan</h2>
+            <p class="text-xs text-slate-500 font-semibold">Pantau penguasaan 3M anak anda (90 Tahap Keseluruhan)</p>
+          </div>
+          <button onclick="closeParentModal()" class="bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded-xl font-bold text-slate-700">✕ Tutup</button>
+        </div>
+
+        <!-- Progress Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-rose-800">📖 Membaca</span>
+              <span id="statMembacaCount" class="font-extrabold text-rose-700">0/30</span>
+            </div>
+            <div class="w-full bg-rose-200 rounded-full h-3 overflow-hidden">
+              <div id="barMembaca" class="bg-rose-500 h-full transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-sky-800">🔢 Mengira</span>
+              <span id="statMengiraCount" class="font-extrabold text-sky-700">0/30</span>
+            </div>
+            <div class="w-full bg-sky-200 rounded-full h-3 overflow-hidden">
+              <div id="barMengira" class="bg-sky-500 h-full transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-emerald-800">✏️ Menulis</span>
+              <span id="statMenulisCount" class="font-extrabold text-emerald-700">0/30</span>
+            </div>
+            <div class="w-full bg-emerald-200 rounded-full h-3 overflow-hidden">
+              <div id="barMenulis" class="bg-emerald-500 h-full transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Age Filter Setting -->
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 mb-4">
+          <h3 class="font-display font-bold text-amber-900 mb-2">🎂 Penapis Tahap Umur Anak</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="setAgeFilter('all')" id="ageBtn-all" class="age-filter-btn py-2 px-3 rounded-xl font-bold text-sm border-2">Semua (5–7 Thn)</button>
+            <button onclick="setAgeFilter('5')" id="ageBtn-5" class="age-filter-btn py-2 px-3 rounded-xl font-bold text-sm border-2">5 Tahun (1–10)</button>
+            <button onclick="setAgeFilter('6')" id="ageBtn-6" class="age-filter-btn py-2 px-3 rounded-xl font-bold text-sm border-2">6 Tahun (11–20)</button>
+            <button onclick="setAgeFilter('7')" id="ageBtn-7" class="age-filter-btn py-2 px-3 rounded-xl font-bold text-sm border-2">7 Tahun (21–30)</button>
+          </div>
+        </div>
+
+        <!-- Screen Time Limit Setting -->
+        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-display font-bold text-indigo-900">⏰ Had Masa Skrin Harian</h3>
+            <span id="parentTimerStatus" class="text-xs font-extrabold bg-indigo-200 text-indigo-900 px-2.5 py-1 rounded-full">Tiada Had</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setScreenLimit(0)" class="bg-white border-2 border-indigo-300 hover:bg-indigo-100 px-3 py-1.5 rounded-xl font-bold text-sm text-indigo-900">Tiada Had</button>
+            <button onclick="setScreenLimit(15)" class="bg-white border-2 border-indigo-300 hover:bg-indigo-100 px-3 py-1.5 rounded-xl font-bold text-sm text-indigo-900">15 Minit</button>
+            <button onclick="setScreenLimit(20)" class="bg-white border-2 border-indigo-300 hover:bg-indigo-100 px-3 py-1.5 rounded-xl font-bold text-sm text-indigo-900">20 Minit</button>
+            <button onclick="setScreenLimit(30)" class="bg-white border-2 border-indigo-300 hover:bg-indigo-100 px-3 py-1.5 rounded-xl font-bold text-sm text-indigo-900">30 Minit</button>
+          </div>
+        </div>
+
+        <!-- Backup & Report Manager -->
+        <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-display font-bold text-sky-950">💾 Simpanan Tablet & Muat Turun Laporan</h3>
+            <span id="modalCloudState" class="text-xs font-extrabold bg-white border border-sky-300 text-sky-900 px-2.5 py-1 rounded-full">Mod Tablet Luar Talian ✓</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            Semua kemajuan anak disimpan automatik dalam memori tablet. Anda boleh memuat turun fail sandaran (<strong>.JSON</strong>) untuk dipindah ke tablet lain atau laporan prestasi (<strong>.CSV</strong>).
+          </p>
+
+          <!-- Profile Label -->
+          <div class="bg-white border border-sky-200 rounded-xl p-3 mb-3">
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">🏷️ Kod Profil / Nama Kelas (Pilihan):</label>
+            <div class="flex flex-wrap gap-2">
+              <input id="familyCodeInput" type="text" maxlength="24" placeholder="Contoh: KELUARGA-ALI" class="flex-1 min-w-[160px] border-2 border-slate-300 rounded-xl px-3 py-1.5 font-mono font-bold text-sm uppercase focus:border-sky-500 focus:outline-none" />
+              <button onclick="saveToCloudNow()" class="btn-toy btn-sky px-3.5 py-1.5 rounded-xl font-bold text-xs">💾 Simpan Rekod</button>
+              <button onclick="loadFromCloudNow()" class="btn-toy btn-emerald px-3.5 py-1.5 rounded-xl font-bold text-xs">🔄 Muat Semula</button>
+            </div>
+            <p id="cloudActionFeedback" class="text-xs font-bold text-sky-700 mt-1.5 hidden"></p>
+          </div>
+
+          <!-- Download / Upload File Actions -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button onclick="downloadBackupJSON()" class="bg-white hover:bg-sky-100 border-2 border-sky-300 text-sky-900 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <span>💾</span><span>Muat Turun Sandaran (.JSON)</span>
+            </button>
+            <label class="cursor-pointer bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-emerald-900 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition text-center">
+              <span>📂</span><span>Muat Naik Fail (.JSON)</span>
+              <input type="file" id="uploadBackupInput" accept=".json,application/json" onchange="handleBackupUpload(event)" class="hidden" />
+            </label>
+            <button onclick="downloadProgressReportCSV()" class="bg-white hover:bg-amber-50 border-2 border-amber-300 text-amber-900 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+              <span>📄</span><span>Muat Turun Laporan (.CSV)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reset & Back -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-2 border-slate-100">
+          <button onclick="confirmResetProgress()" class="text-xs font-bold text-rose-600 hover:underline">
+            🗑️ Set Semula Semua Rekod Permainan
+          </button>
+          <button onclick="closeParentModal()" class="btn-toy btn-emerald px-6 py-2.5 rounded-xl font-display font-bold">
+            Selesai & Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN TIME EXPIRED SLEEP MODAL -->
+  <div id="sleepModal" class="hidden fixed inset-0 z-50 bg-indigo-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-indigo-300 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl animate-pop">
+      <div class="text-7xl mb-3">🦌💤🌙</div>
+      <h2 id="sleepModalTitle" class="font-display text-3xl font-bold text-indigo-900 mb-2">Kiko Sudah Mengantuk!</h2>
+      <p class="text-slate-600 font-bold text-base mb-5">
+        Masa bermain hari ini sudah tamat. Jom rehatkan mata, minum air, dan sambung pengembaraan esok ya!
+      </p>
+      <button onclick="openParentLockFromSleep()" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold py-2.5 px-5 rounded-2xl text-sm">
+        🔒 Ibu Bapa: Tambah Masa
+      </button>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    /* =========================================================================
+       1. STATE MANAGEMENT & OFFLINE-FIRST APK STORAGE ENGINE
+       ========================================================================= */
+    const STORAGE_KEY = 'kembara_pulau_bestari_v1';
+    let isCloudReady = false;
+
+    const defaultState = {
+      stars: 0,
+      completed: {
+        membaca: [],
+        mengira: [],
+        menulis: []
+      },
+      stickers: [],
+      pet: {
+        chosen: false,
+        species: 'Anak Kancil',
+        emoji: '🦌',
+        name: 'Kiko',
+        happiness: 80,
+        hat: '',
+        neck: ''
+      },
+      settings: {
+        audio: true,
+        ageFilter: 'all',
+        screenLimitMinutes: 0,
+        familyCode: ''
+      },
+      updatedAt: 0
+    };
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          completed: {
+            membaca: Array.isArray(parsed.completed?.membaca) ? parsed.completed.membaca : [],
+            mengira: Array.isArray(parsed.completed?.mengira) ? parsed.completed.mengira : [],
+            menulis: Array.isArray(parsed.completed?.menulis) ? parsed.completed.menulis : []
+          },
+          stickers: Array.isArray(parsed.stickers) ? parsed.stickers : [],
+          pet: { ...defaultState.pet, ...(parsed.pet || {}) },
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadLocalState();
+
+    function updateCloudBadge(statusType, text) {
+      const dot = document.getElementById('cloudStatusDot');
+      const label = document.getElementById('cloudStatusText');
+      const modalState = document.getElementById('modalCloudState');
+      if (dot && label) {
+        dot.textContent = statusType === 'synced' ? '🟢' : '⚪';
+        label.textContent = text || 'Disimpan di Tablet ✓';
+      }
+      if (modalState) {
+        modalState.textContent = text || 'Mod Tablet Luar Talian ✓';
+      }
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateTopUI();
+      updateCloudBadge('synced', 'Disimpan di Tablet ✓');
+    }
+
+    function initCloudSync() {
+      updateCloudBadge('synced', 'Mod Tablet Luar Talian ✓');
+    }
+
+    function showCloudFeedback(msg, isError) {
+      const el = document.getElementById('cloudActionFeedback');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `text-xs font-bold mt-1.5 ${isError ? 'text-rose-600' : 'text-emerald-700'}`;
+      el.classList.remove('hidden');
+    }
+
+    function saveToCloudNow() {
+      playSound('click');
+      const input = document.getElementById('familyCodeInput');
+      if (input) {
+        state.settings.familyCode = (input.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24);
+        input.value = state.settings.familyCode;
+      }
+      saveState();
+      showCloudFeedback('Rekod berjaya disimpan dengan selamat di dalam tablet!', false);
+    }
+
+    function loadFromCloudNow() {
+      playSound('click');
+      state = loadLocalState();
+      updateTopUI();
+      updateParentStats();
+      refreshCurrentView();
+      showCloudFeedback('Rekod terkini dari memori tablet telah dimuatkan!', false);
+    }
+
+    /* =========================================================================
+       DOWNLOAD & UPLOAD BACKUP FILES (.JSON & .CSV)
+       ========================================================================= */
+    function downloadBackupJSON() {
+      playSound('click');
+      const exportData = {
+        app: 'Kembara Pulau Bestari (90 Tahap 3M)',
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `sandaran-pulau-bestari-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showCloudFeedback('Fail sandaran (.JSON) berjaya dimuat turun!', false);
+    }
+
+    function handleBackupUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const imported = parsed.data ? parsed.data : parsed;
+          if (!imported || !imported.completed) {
+            showCloudFeedback('Format fail sandaran tidak sah.', true);
+            return;
+          }
+          state = {
+            ...structuredClone(defaultState),
+            ...imported,
+            completed: {
+              membaca: Array.isArray(imported.completed.membaca) ? imported.completed.membaca : [],
+              mengira: Array.isArray(imported.completed.mengira) ? imported.completed.mengira : [],
+              menulis: Array.isArray(imported.completed.menulis) ? imported.completed.menulis : []
+            },
+            stickers: Array.isArray(imported.stickers) ? imported.stickers : [],
+            pet: { ...defaultState.pet, ...(imported.pet || {}) },
+            settings: { ...defaultState.settings, ...(imported.settings || {}) }
+          };
+          saveState();
+          updateParentStats();
+          refreshCurrentView();
+          playSound('win');
+          showCloudFeedback('Rekod berjaya dipulihkan daripada fail sandaran!', false);
+        } catch (err) {
+          showCloudFeedback('Fail rosak atau tidak dapat dibaca.', true);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadProgressReportCSV() {
+      playSound('click');
+      const countByRange = (arr, min, max) => arr.filter(id => id >= min && id <= max).length;
+      const rows = [
+        ['Laporan Kemajuan Kembara Pulau Bestari (3M)'],
+        ['Tarikh Dijana', new Date().toLocaleString('ms-MY')],
+        ['Nama Haiwan Peliharaan', `${state.pet?.name || 'Kiko'} (${state.pet?.species || 'Anak Kancil'})`],
+        ['Jumlah Bintang', state.stars],
+        ['Jumlah Tahap Selesai', `${totalCompleted()}/90`],
+        [],
+        ['Modul 3M', 'Umur 5 Tahun (Tahap 1-10)', 'Umur 6 Tahun (Tahap 11-20)', 'Umur 7 Tahun (Tahap 21-30)', 'Jumlah Selesai'],
+        [
+          'Pulau Membaca',
+          `${countByRange(state.completed.membaca, 1, 10)}/10`,
+          `${countByRange(state.completed.membaca, 11, 20)}/10`,
+          `${countByRange(state.completed.membaca, 21, 30)}/10`,
+          `${state.completed.membaca.length}/30`
+        ],
+        [
+          'Lembah Mengira',
+          `${countByRange(state.completed.mengira, 1, 10)}/10`,
+          `${countByRange(state.completed.mengira, 11, 20)}/10`,
+          `${countByRange(state.completed.mengira, 21, 30)}/10`,
+          `${state.completed.mengira.length}/30`
+        ],
+        [
+          'Gua Menulis',
+          `${countByRange(state.completed.menulis, 1, 10)}/10`,
+          `${countByRange(state.completed.menulis, 11, 20)}/10`,
+          `${countByRange(state.completed.menulis, 21, 30)}/10`,
+          `${state.completed.menulis.length}/30`
+        ]
+      ];
+      const csvContent = rows.map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `laporan-3m-pulau-bestari-${dateStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showCloudFeedback('Laporan kemajuan (.CSV) berjaya dimuat turun!', false);
+    }
+
+    function totalCompleted() {
+      return state.completed.membaca.length + state.completed.mengira.length + state.completed.menulis.length;
+    }
+
+    function updateTopUI() {
+      const starEl = document.getElementById('starCountDisplay');
+      if (starEl) starEl.textContent = state.stars;
+
+      const audioBtn = document.getElementById('audioToggleBtn');
+      if (audioBtn) audioBtn.textContent = state.settings.audio ? '🔊' : '🔇';
+
+      const ageLabels = {
+        'all': 'Semua Umur (5–7 Tahun)',
+        '5': 'Tahap Umur 5 Tahun',
+        '6': 'Tahap Umur 6 Tahun',
+        '7': 'Tahap Umur 7 Tahun'
+      };
+      const ageBadge = document.getElementById('currentAgeBadge');
+      if (ageBadge) ageBadge.textContent = ageLabels[state.settings.ageFilter] || ageLabels['all'];
+
+      const petName = state.pet?.name || 'Kiko';
+      const petSpecies = state.pet?.species || 'Anak Kancil';
+      const petEmoji = state.pet?.emoji || '🦌';
+
+      const webNavPetEmoji = document.getElementById('webNavPetEmoji');
+      const webNavPetName = document.getElementById('webNavPetName');
+      if (webNavPetEmoji) webNavPetEmoji.textContent = petEmoji;
+      if (webNavPetName) webNavPetName.textContent = `Bilik ${petName}`;
+
+      const dockPetEmoji = document.getElementById('dockPetEmoji');
+      const dockPetName = document.getElementById('dockPetName');
+      if (dockPetEmoji) dockPetEmoji.textContent = petEmoji;
+      if (dockPetName) dockPetName.textContent = petName;
+
+      syncActiveNavIndicators();
+
+      const mascotMainEmoji = document.getElementById('mascotMainEmoji');
+      if (mascotMainEmoji) mascotMainEmoji.textContent = petEmoji;
+
+      const mascotBadgeTitle = document.getElementById('mascotBadgeTitle');
+      if (mascotBadgeTitle) mascotBadgeTitle.textContent = `${petName} Si ${petSpecies}`;
+
+      const sleepTitle = document.getElementById('sleepModalTitle');
+      if (sleepTitle) sleepTitle.textContent = `${petName} Sudah Mengantuk!`;
+
+      const accTop = document.getElementById('mascotAccessoryTop');
+      const accBot = document.getElementById('mascotAccessoryBottom');
+      if (accTop) accTop.textContent = state.pet.hat || '';
+      if (accBot) accBot.textContent = state.pet.neck || '';
+    }
+
+    function syncActiveNavIndicators() {
+      const activeTab = (currentView === 'home' || currentView === 'island' || currentView === 'game') ? 'home' : currentView;
+      ['home', 'pet', 'stickers'].forEach(tab => {
+        const webBtn = document.getElementById(`webNav-${tab}`);
+        if (webBtn) {
+          webBtn.className = activeTab === tab
+            ? 'web-nav-btn px-4 py-2 rounded-xl font-display font-bold text-sm flex items-center gap-2 bg-white text-sky-900 shadow-sm border border-sky-200'
+            : 'web-nav-btn px-4 py-2 rounded-xl font-display font-bold text-sm flex items-center gap-2 text-slate-600 hover:bg-white/70';
+        }
+        const dockBtn = document.getElementById(`dockBtn-${tab}`);
+        if (dockBtn) {
+          dockBtn.className = activeTab === tab
+            ? 'dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-sky-100 border-2 border-sky-400 text-sky-950 font-display font-bold text-xs sm:text-sm transition active:scale-95'
+            : 'dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-slate-50 border-2 border-slate-200 text-slate-700 font-display font-bold text-xs sm:text-sm transition active:scale-95';
+        }
+      });
+    }
+
+    function toggleFullscreenMode() {
+      playSound('click');
+      const docEl = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (docEl.requestFullscreen) {
+          docEl.requestFullscreen().catch(() => {});
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    }
+
+    /* =========================================================================
+       2. AUDIO ENGINE (WEB AUDIO SFX + WEB SPEECH TTS BAHASA MELAYU)
+       ========================================================================= */
+    let audioCtx = null;
+    let lastSpokenText = "Hai kawan! Pilih pulau untuk mula mengembara dan kumpul 90 bintang!";
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playSound(type) {
+      if (!state.settings.audio) return;
+      initAudioContext();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } else if (type === 'win') {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + idx * 0.09);
+          g.gain.setValueAtTime(0.18, now + idx * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.09 + 0.28);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(now + idx * 0.09);
+          o.stop(now + idx * 0.09 + 0.3);
+        });
+      } else if (type === 'wrong') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.linearRampToValueAtTime(220, now + 0.22);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'star') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(1320, now + 0.15);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+    }
+
+    function speakText(text) {
+      lastSpokenText = text;
+      const speechEl = document.getElementById('mascotSpeech');
+      if (speechEl) speechEl.textContent = text;
+
+      if (!state.settings.audio || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ms-MY';
+        utter.rate = 0.92;
+        utter.pitch = 1.15;
+        const voices = window.speechSynthesis.getVoices();
+        const msVoice = voices.find(v => v.lang.includes('ms') || v.lang.includes('id'));
+        if (msVoice) utter.voice = msVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function repeatSpeech() {
+      playSound('click');
+      animateMascot('animate-happy');
+      speakText(lastSpokenText);
+    }
+
+    function toggleAudio() {
+      state.settings.audio = !state.settings.audio;
+      saveState();
+      if (state.settings.audio) {
+        playSound('click');
+        speakText("Suara telah dihidupkan!");
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function animateMascot(animClass) {
+      const av = document.getElementById('mascotAvatar');
+      if (!av) return;
+      av.classList.remove('animate-happy', 'animate-shake');
+      void av.offsetWidth;
+      av.classList.add(animClass);
+    }
+
+    function mascotGreet() {
+      playSound('click');
+      animateMascot('animate-happy');
+      const petName = state.pet?.name || 'Kiko';
+      const greetings = [
+        `Hai! Nama saya ${petName}! Jom selesaikan semua 90 permainan!`,
+        `Kamu memang anak yang pintar dan rajin belajar!`,
+        `Setiap tahap selesai akan memberi kamu satu bintang berkilau!`
+      ];
+      speakText(greetings[Math.floor(Math.random() * greetings.length)]);
+    }
+
+    /* =========================================================================
+       3. 90-LEVEL CURRICULUM DATA GENERATOR (30 MEMBACA + 30 MENGIRA + 30 MENULIS)
+       ========================================================================= */
+    const MEMBACA_DATA = [
+      { q: "Huruf manakah berbunyi 'A' untuk Ayam?", visual: "🐔", subVisual: "_ yam", options: ["A", "B", "C"], ans: "A", hint: "Huruf pertama dalam abjad A B C!" },
+      { q: "Huruf manakah untuk gambar Bola?", visual: "⚽", subVisual: "_ ola", options: ["D", "B", "K"], ans: "B", hint: "Bunyi beh... Bola!" },
+      { q: "Pilih huruf pertama bagi Cawan.", visual: "☕", subVisual: "_ awan", options: ["C", "G", "S"], ans: "C", hint: "C untuk Cawan!" },
+      { q: "Huruf manakah untuk Daun hijau?", visual: "🍃", subVisual: "_ aun", options: ["P", "D", "M"], ans: "D", hint: "Bunyi deh... Daun!" },
+      { q: "Pilih huruf bagi buah Epal merah.", visual: "🍎", subVisual: "_ pal", options: ["E", "O", "U"], ans: "E", hint: "E untuk Epal!" },
+      { q: "Huruf manakah untuk Gajah besar?", visual: "🐘", subVisual: "_ ajah", options: ["J", "G", "R"], ans: "G", hint: "G untuk Gajah!" },
+      { q: "Pilih huruf pertama bagi Ikan.", visual: "🐟", subVisual: "_ kan", options: ["I", "A", "E"], ans: "I", hint: "I untuk Ikan!" },
+      { q: "Huruf manakah untuk Kucing comel?", visual: "🐱", subVisual: "_ ucing", options: ["T", "K", "L"], ans: "K", hint: "K untuk Kucing!" },
+      { q: "Pilih huruf bagi Matahari cerah.", visual: "☀️", subVisual: "_ atahari", options: ["M", "N", "W"], ans: "M", hint: "M untuk Matahari!" },
+      { q: "Huruf manakah untuk Oren manis?", visual: "🍊", subVisual: "_ ren", options: ["U", "O", "A"], ans: "O", hint: "Bentuknya bulat seperti buah Oren!" },
+
+      { q: "Cantumkan suku kata: ba + ju = ?", visual: "👕", subVisual: "ba + ju", options: ["baju", "batu", "buku"], ans: "baju", hint: "Sebut perlahan-lahan: ba... ju... baju!" },
+      { q: "Cantumkan suku kata: bu + ku = ?", visual: "📘", subVisual: "bu + ku", options: ["bola", "buku", "bulu"], ans: "buku", hint: "Kita membaca cerita di dalam buku." },
+      { q: "Cantumkan suku kata: ma + ta = ?", visual: "👀", subVisual: "ma + ta", options: ["meja", "mata", "masa"], ans: "mata", hint: "Kita melihat menggunakan mata." },
+      { q: "Cantumkan suku kata: ka + ki = ?", visual: "🦶", subVisual: "ka + ki", options: ["kaki", "kayu", "kaca"], ans: "kaki", hint: "Kita berjalan menggunakan kaki." },
+      { q: "Cantumkan suku kata: ro + ti = ?", visual: "🍞", subVisual: "ro + ti", options: ["roti", "roda", "kopi"], ans: "roti", hint: "Sedap dimakan waktu sarapan: ro-ti." },
+      { q: "Cantumkan suku kata: su + su = ?", visual: "🥛", subVisual: "su + su", options: ["sudu", "susu", "siku"], ans: "susu", hint: "Minuman putih yang berkhasiat: su-su." },
+      { q: "Cantumkan suku kata: to + pi = ?", visual: "🧢", subVisual: "to + pi", options: ["topi", "tali", "tepi"], ans: "topi", hint: "Dipakai di atas kepala: to-pi." },
+      { q: "Cantumkan suku kata: gi + gi = ?", visual: "🦷", subVisual: "gi + gi", options: ["guli", "gigi", "gajah"], ans: "gigi", hint: "Kita gosok gigi setiap pagi!" },
+      { q: "Cantumkan suku kata: pa + ku = ?", visual: "🔩", subVisual: "pa + ku", options: ["pasu", "paku", "palu"], ans: "paku", hint: "pa + ku menjadi paku." },
+      { q: "Cantumkan suku kata: me + ja = ?", visual: "🪑", subVisual: "me + ja", options: ["meja", "mata", "muka"], ans: "meja", hint: "Tempat kita meletak buku: me-ja." },
+
+      { q: "Pilih ejaan yang betul bagi gambar ini.", visual: "🏠", subVisual: "ru + mah", options: ["rumah", "ramah", "rimah"], ans: "rumah", hint: "Tempat tinggal kita ialah rumah." },
+      { q: "Pilih ejaan yang betul bagi haiwan ini.", visual: "🦆", subVisual: "i + tik", options: ["ikan", "itik", "ikat"], ans: "itik", hint: "Bunyi kuek-kuek: i-tik." },
+      { q: "Lengkapkan ayat: Adik suka makan ___.", visual: "🍌", subVisual: "Adik suka makan ___.", options: ["pisang", "piring", "payung"], ans: "pisang", hint: "Lihat gambar buah kuning di atas!" },
+      { q: "Lengkapkan ayat: Ibu menyiram ___ di taman.", visual: "🌺", subVisual: "Ibu menyiram ___.", options: ["bunga", "batu", "baju"], ans: "bunga", hint: "Lihat gambar kelopak merah di atas!" },
+      { q: "Pilih perkataan yang betul: ke + re + ta", visual: "🚗", subVisual: "ke + re + ta", options: ["kereta", "kelapa", "kemeja"], ans: "kereta", hint: "Kenderaan berempat roda: ke-re-ta." },
+      { q: "Lengkapkan ayat: Langit berwarna ___.", visual: "🌤️", subVisual: "Langit berwarna ___.", options: ["biru", "hijau", "hitam"], ans: "biru", hint: "Warna langit pada waktu siang ialah biru." },
+      { q: "Pilih perkataan yang betul: se + ko + lah", visual: "🏫", subVisual: "se + ko + lah", options: ["sekolah", "sejarah", "selamat"], ans: "sekolah", hint: "Tempat kita belajar bersama cikgu." },
+      { q: "Lengkapkan ayat: Burung boleh ___ tinggi.", visual: "🕊️", subVisual: "Burung boleh ___.", options: ["terbang", "berenang", "menyelam"], ans: "terbang", hint: "Burung menggunakan sayap untuk terbang." },
+      { q: "Pilih perkataan yang betul: pe + lan + gi", visual: "🌈", subVisual: "pe + lan + gi", options: ["pelangi", "penyapu", "perahu"], ans: "pelangi", hint: "Muncul selepas hujan dengan tujuh warna!" },
+      { q: "Lengkapkan ayat: Saya sayang ___ dan ayah.", visual: "👩‍👧", subVisual: "Saya sayang ___.", options: ["ibu", "ubi", "abu"], ans: "ibu", hint: "Orang yang melahirkan kita ialah ibu." }
+    ];
+
+    const MENGIRA_DATA = [
+      { q: "Berapakah bilangan epal di bawah?", visual: "🍎", subVisual: "Kira jumlah epal", options: ["1", "2", "3"], ans: "1", hint: "Ada sebiji epal sahaja." },
+      { q: "Kira bilangan bintang kuning ini.", visual: "⭐ ⭐", subVisual: "Kira jumlah bintang", options: ["1", "2", "4"], ans: "2", hint: "Satu, dua! Ada dua bintang." },
+      { q: "Berapakah ekor kucing comel ini?", visual: "🐱 🐱 🐱", subVisual: "Kira jumlah kucing", options: ["2", "3", "5"], ans: "3", hint: "Satu, dua, tiga ekor kucing." },
+      { q: "Kira jumlah pisang di bawah.", visual: "🍌 🍌 🍌 🍌", subVisual: "Kira jumlah pisang", options: ["3", "4", "6"], ans: "4", hint: "Kira satu per satu: 1, 2, 3, 4." },
+      { q: "Berapakah bilangan bunga di taman?", visual: "🌸 🌸 🌸 🌸 🌸", subVisual: "Kira jumlah bunga", options: ["4", "5", "7"], ans: "5", hint: "Sama seperti bilangan jari sebelah tangan!" },
+      { q: "Kira bilangan kereta mainan ini.", visual: "🚗 🚗 🚗 🚗 🚗 🚗", subVisual: "Kira jumlah kereta", options: ["5", "6", "8"], ans: "6", hint: "Lima tambah satu menjadi enam." },
+      { q: "Berapakah biji strawberi merah ini?", visual: "🍓 🍓 🍓 🍓 🍓 🍓 🍓", subVisual: "Kira jumlah strawberi", options: ["6", "7", "9"], ans: "7", hint: "Ada tujuh biji strawberi." },
+      { q: "Kira bilangan ikan di dalam kolam.", visual: "🐟 🐟 🐟 🐟 🐟 🐟 🐟 🐟", subVisual: "Kira jumlah ikan", options: ["7", "8", "10"], ans: "8", hint: "Empat di atas, empat di bawah: lapan!" },
+      { q: "Berapakah bilangan lobak merah ini?", visual: "🥕 🥕 🥕 🥕 🥕 🥕 🥕 🥕 🥕", subVisual: "Kira jumlah lobak", options: ["8", "9", "6"], ans: "9", hint: "Kurang satu daripada sepuluh: sembilan." },
+      { q: "Kira semua belon warna-warni ini!", visual: "🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈", subVisual: "Kira jumlah belon", options: ["8", "9", "10"], ans: "10", hint: "Sama seperti semua jari kedua-dua tangan!" },
+
+      { q: "1 epal tambah 1 epal jadi berapa?", visual: "🍎 + 🍎", subVisual: "1 + 1 = ?", options: ["2", "3", "1"], ans: "2", hint: "1 tambah 1 sama dengan 2." },
+      { q: "2 gula-gula tambah 1 gula-gula = ?", visual: "🍬🍬 + 🍬", subVisual: "2 + 1 = ?", options: ["2", "3", "4"], ans: "3", hint: "Kira semua gula-gula: 1, 2, 3." },
+      { q: "2 burung tambah 2 burung = ?", visual: "🐦🐦 + 🐦🐦", subVisual: "2 + 2 = ?", options: ["3", "4", "5"], ans: "4", hint: "Dua tambah dua menjadi empat." },
+      { q: "3 bintang tambah 2 bintang = ?", visual: "⭐⭐⭐ + ⭐⭐", subVisual: "3 + 2 = ?", options: ["4", "5", "6"], ans: "5", hint: "Sambung kira selepas tiga: empat, lima!" },
+      { q: "4 oren tambah 2 oren = ?", visual: "🍊🍊🍊🍊 + 🍊🍊", subVisual: "4 + 2 = ?", options: ["5", "6", "7"], ans: "6", hint: "Empat tambah dua sama dengan enam." },
+      { q: "Ada 3 kek, dimakan 1. Berapa tinggal?", visual: "🧁🧁🧁 ❌1", subVisual: "3 - 1 = ?", options: ["1", "2", "3"], ans: "2", hint: "Tiga tolak satu tinggal dua." },
+      { q: "Ada 4 belon, pecah 2. Berapa tinggal?", visual: "🎈🎈🎈🎈 💥2", subVisual: "4 - 2 = ?", options: ["1", "2", "3"], ans: "2", hint: "Empat tolak dua tinggal dua." },
+      { q: "Ada 5 ikan, berenang pergi 2. Tinggal berapa?", visual: "🐟🐟🐟🐟🐟 ➡️2", subVisual: "5 - 2 = ?", options: ["2", "3", "4"], ans: "3", hint: "Lima tolak dua tinggal tiga." },
+      { q: "5 tambah 3 sama dengan berapa?", visual: "🖐️ + 🤟", subVisual: "5 + 3 = ?", options: ["7", "8", "9"], ans: "8", hint: "Lima, enam, tujuh, lapan!" },
+      { q: "6 tolak 3 sama dengan berapa?", visual: "🍪🍪🍪🍪🍪🍪 ❌3", subVisual: "6 - 3 = ?", options: ["2", "3", "4"], ans: "3", hint: "Separuh daripada enam ialah tiga." },
+
+      { q: "10 tambah 2 sama dengan berapa?", visual: "🔟 + 2️⃣", subVisual: "10 + 2 = ?", options: ["11", "12", "13"], ans: "12", hint: "Sepuluh tambah dua ialah dua belas." },
+      { q: "10 tambah 5 sama dengan berapa?", visual: "🔟 + 5️⃣", subVisual: "10 + 5 = ?", options: ["14", "15", "16"], ans: "15", hint: "Sepuluh tambah lima ialah lima belas." },
+      { q: "8 tambah 7 sama dengan berapa?", visual: "8️⃣ + 7️⃣", subVisual: "8 + 7 = ?", options: ["14", "15", "16"], ans: "15", hint: "8 + 2 = 10, tambah lagi 5 jadi 15!" },
+      { q: "14 tolak 4 sama dengan berapa?", visual: "1️⃣4️⃣ - 4️⃣", subVisual: "14 - 4 = ?", options: ["10", "11", "12"], ans: "10", hint: "Buang 4 daripada 14, tinggal 10." },
+      { q: "18 tolak 5 sama dengan berapa?", visual: "1️⃣8️⃣ - 5️⃣", subVisual: "18 - 5 = ?", options: ["12", "13", "14"], ans: "13", hint: "8 tolak 5 ialah 3, jadi jawapannya 13." },
+      { q: "Nombor manakah paling BESAR?", visual: "12  •  19  •  15", subVisual: "Pilih nombor terbesar", options: ["12", "19", "15"], ans: "19", hint: "Sembilan belas paling banyak!" },
+      { q: "Nombor manakah paling KECIL?", visual: "17  •  11  •  14", subVisual: "Pilih nombor terkecil", options: ["17", "11", "14"], ans: "11", hint: "Sebelas paling sedikit!" },
+      { q: "Apakah nama bentuk yang ada 3 sisi ini?", visual: "🔺", subVisual: "Bentuk 3 bucu", options: ["Segi Tiga", "Bulatan", "Segi Empat"], ans: "Segi Tiga", hint: "Ada tiga sisi lurus: Segi Tiga!" },
+      { q: "Lengkapkan turutan: 2, 4, 6, ___", visual: "2 ➡️ 4 ➡️ 6 ➡️ ?", subVisual: "Tambah 2 setiap langkah", options: ["7", "8", "9"], ans: "8", hint: "6 tambah 2 menjadi 8!" },
+      { q: "10 tambah 10 sama dengan berapa?", visual: "🔟 + 🔟", subVisual: "10 + 10 = ?", options: ["15", "20", "25"], ans: "20", hint: "Dua puluh!" }
+    ];
+
+    const MENULIS_DATA = [
+      { q: "Surih garisan lurus menegak ini!", traceText: "I", hint: "Tarik jari dari atas ke bawah dengan kemas." },
+      { q: "Surih bentuk bulat seperti bola!", traceText: "O", hint: "Lukis bulatan penuh mengikut garisan putus-putus." },
+      { q: "Surih bentuk palang tambah!", traceText: "+", hint: "Satu garisan menegak dan satu garisan melintang." },
+      { q: "Surih huruf besar A!", traceText: "A", hint: "Naik ke puncak, turun ke bawah, dan garis di tengah." },
+      { q: "Surih huruf besar E!", traceText: "E", hint: "Satu tiang tegak dan tiga palang ke kanan." },
+      { q: "Surih huruf besar U!", traceText: "U", hint: "Turun, melengkung di bawah, dan naik semula." },
+      { q: "Surih huruf besar B!", traceText: "B", hint: "Satu garis tegak dengan dua perut buncit." },
+      { q: "Surih huruf besar C!", traceText: "C", hint: "Melengkung seperti bulan sabit!" },
+      { q: "Surih huruf besar S!", traceText: "S", hint: "Melengkung seperti ular yang comel." },
+      { q: "Surih huruf besar M!", traceText: "M", hint: "Naik, turun ke tengah, naik semula, dan turun." },
+
+      { q: "Tulis nombor 1 dengan kemas!", traceText: "1", hint: "Satu garisan tegak dari atas ke bawah." },
+      { q: "Tulis nombor 2!", traceText: "2", hint: "Melengkung di atas dan garis lurus di bawah." },
+      { q: "Tulis nombor 3!", traceText: "3", hint: "Dua lengkungan ke kanan." },
+      { q: "Tulis nombor 4!", traceText: "4", hint: "Turun, ke kanan, dan garis tegak memotong." },
+      { q: "Tulis nombor 5!", traceText: "5", hint: "Garis atas, turun sedikit, dan perut bulat." },
+      { q: "Tulis nombor 6!", traceText: "6", hint: "Melengkung turun dan bulat di bawah." },
+      { q: "Tulis nombor 7!", traceText: "7", hint: "Garis melintang di atas dan serong ke bawah." },
+      { q: "Tulis nombor 8!", traceText: "8", hint: "Dua bulatan bertindih atas dan bawah." },
+      { q: "Tulis nombor 9!", traceText: "9", hint: "Bulat di atas dan ekor turun ke bawah." },
+      { q: "Tulis nombor 10!", traceText: "10", hint: "Tulis nombor 1 diikuti nombor 0." },
+
+      { q: "Surih perkataan: ibu", traceText: "ibu", hint: "Tulis huruf i, b, dan u dengan cantik!" },
+      { q: "Surih perkataan: api", traceText: "api", hint: "Tulis huruf a, p, dan i." },
+      { q: "Surih perkataan: ubi", traceText: "ubi", hint: "Tulis huruf u, b, dan i." },
+      { q: "Surih perkataan: baju", traceText: "baju", hint: "Tulis perkataan b-a-j-u." },
+      { q: "Surih perkataan: buku", traceText: "buku", hint: "Tulis perkataan b-u-k-u." },
+      { q: "Surih perkataan: mata", traceText: "mata", hint: "Tulis perkataan m-a-t-a." },
+      { q: "Surih perkataan: bola", traceText: "bola", hint: "Tulis perkataan b-o-l-a." },
+      { q: "Surih perkataan: roti", traceText: "roti", hint: "Tulis perkataan r-o-t-i." },
+      { q: "Surih perkataan: satu", traceText: "satu", hint: "Tulis perkataan s-a-t-u." },
+      { q: "Surih perkataan: saya", traceText: "saya", hint: "Tahniah! Tulis perkataan terakhir s-a-y-a!" }
+    ];
+
+    function buildAllLevels() {
+      const getAge = (idx) => (idx < 10 ? '5' : idx < 20 ? '6' : '7');
+      return {
+        membaca: MEMBACA_DATA.map((item, idx) => ({ id: idx + 1, age: getAge(idx), ...item })),
+        mengira: MENGIRA_DATA.map((item, idx) => ({ id: idx + 1, age: getAge(idx), ...item })),
+        menulis: MENULIS_DATA.map((item, idx) => ({ id: idx + 1, age: getAge(idx), ...item }))
+      };
+    }
+
+    const LEVELS = buildAllLevels();
+
+    /* =========================================================================
+       4. NAVIGATION & VIEW CONTROLLERS
+       ========================================================================= */
+    let currentView = 'home';
+    let currentIsland = null;
+    let currentLevelObj = null;
+
+    function refreshCurrentView() {
+      if (currentView === 'pet-select') renderPetSelectorPage();
+      else if (currentView === 'home') renderHome();
+      else if (currentView === 'island' && currentIsland) renderIslandMap(currentIsland);
+      else if (currentView === 'pet') renderPetRoom();
+      else if (currentView === 'stickers') renderStickerBook();
+    }
+
+    /* =========================================================================
+       4A. 100 CUTE ANIMALS CATALOG & PRE-GAME WELCOME PET SELECTION PAGE
+       ========================================================================= */
+    const CUTE_ANIMALS_100 = [
+      { id: 1, emoji: '🦌', species: 'Anak Kancil', cat: 'darat' },
+      { id: 2, emoji: '🐱', species: 'Kucing Comel', cat: 'darat' },
+      { id: 3, emoji: '🐈', species: 'Kucing Oyen', cat: 'darat' },
+      { id: 4, emoji: '🐈‍⬛', species: 'Kucing Hitam', cat: 'darat' },
+      { id: 5, emoji: '🐰', species: 'Arnab Putih', cat: 'darat' },
+      { id: 6, emoji: '🐇', species: 'Arnab Melompat', cat: 'darat' },
+      { id: 7, emoji: '🐹', species: 'Hamster Gebu', cat: 'darat' },
+      { id: 8, emoji: '🐭', species: 'Tikus Kecil', cat: 'darat' },
+      { id: 9, emoji: '🐁', species: 'Tikus Putih', cat: 'darat' },
+      { id: 10, emoji: '🐿️', species: 'Tupai Ekor Lebat', cat: 'darat' },
+      { id: 11, emoji: '🦔', species: 'Landak Mini', cat: 'darat' },
+      { id: 12, emoji: '🐴', species: 'Kuda Coklat', cat: 'darat' },
+      { id: 13, emoji: '🐎', species: 'Kuda Poni', cat: 'darat' },
+      { id: 14, emoji: '🐮', species: 'Lembu Tenusu', cat: 'darat' },
+      { id: 15, emoji: '🐄', species: 'Anak Lembu', cat: 'darat' },
+      { id: 16, emoji: '🐂', species: 'Kerbau Sawah', cat: 'darat' },
+      { id: 17, emoji: '🐑', species: 'Biri-Biri Gebu', cat: 'darat' },
+      { id: 18, emoji: '🐏', species: 'Kambing Gurun', cat: 'darat' },
+      { id: 19, emoji: '🐐', species: 'Kambing Kampung', cat: 'darat' },
+      { id: 20, emoji: '🦙', species: 'Llama Comel', cat: 'darat' },
+
+      { id: 21, emoji: '🐻', species: 'Beruang Coklat', cat: 'rimba' },
+      { id: 22, emoji: '🐻‍❄️', species: 'Beruang Kutub', cat: 'rimba' },
+      { id: 23, emoji: '🐼', species: 'Panda Buluh', cat: 'rimba' },
+      { id: 24, emoji: '🐨', species: 'Koala Tidur', cat: 'rimba' },
+      { id: 25, emoji: '🐯', species: 'Anak Harimau', cat: 'rimba' },
+      { id: 26, emoji: '🐅', species: 'Harimau Belang', cat: 'rimba' },
+      { id: 27, emoji: '🦁', species: 'Anak Singa', cat: 'rimba' },
+      { id: 28, emoji: '🐆', species: 'Harimau Bintang', cat: 'rimba' },
+      { id: 29, emoji: '🐘', species: 'Anak Gajah', cat: 'rimba' },
+      { id: 30, emoji: '🦣', species: 'Mamot Gebu', cat: 'rimba' },
+      { id: 31, emoji: '🦒', species: 'Zirafah Tinggi', cat: 'rimba' },
+      { id: 32, emoji: '🦓', species: 'Kuda Belang', cat: 'rimba' },
+      { id: 33, emoji: '🦛', species: 'Badak Air', cat: 'rimba' },
+      { id: 34, emoji: '🦏', species: 'Badak Sumbu', cat: 'rimba' },
+      { id: 35, emoji: '🐪', species: 'Unta Gurun', cat: 'rimba' },
+      { id: 36, emoji: '🐫', species: 'Unta Dua Bonggol', cat: 'rimba' },
+      { id: 37, emoji: '🦘', species: 'Kanggaru Lompat', cat: 'rimba' },
+      { id: 38, emoji: '🦊', species: 'Musang Merah', cat: 'rimba' },
+      { id: 39, emoji: '🦝', species: 'Rakun Topeng', cat: 'rimba' },
+      { id: 40, emoji: '🐺', species: 'Serigala Kelabu', cat: 'rimba' },
+      { id: 41, emoji: '🐵', species: 'Monyet Ceria', cat: 'rimba' },
+      { id: 42, emoji: '🐒', species: 'Monyet Ekor Panjang', cat: 'rimba' },
+      { id: 43, emoji: '🦍', species: 'Gorila Baik', cat: 'rimba' },
+      { id: 44, emoji: '🦧', species: 'Orang Utan', cat: 'rimba' },
+      { id: 45, emoji: '🦥', species: 'Sloth Santai', cat: 'rimba' },
+
+      { id: 46, emoji: '🐥', species: 'Anak Ayam', cat: 'terbang' },
+      { id: 47, emoji: '🐤', species: 'Anak Itik Kuning', cat: 'terbang' },
+      { id: 48, emoji: '🐣', species: 'Ayam Baru Menetas', cat: 'terbang' },
+      { id: 49, emoji: '🐔', species: 'Ayam Betina', cat: 'terbang' },
+      { id: 50, emoji: '🐓', species: 'Ayam Jantan', cat: 'terbang' },
+      { id: 51, emoji: '🦆', species: 'Itik Kolam', cat: 'terbang' },
+      { id: 52, emoji: '🦢', species: 'Angsa Putih', cat: 'terbang' },
+      { id: 53, emoji: '🦩', species: 'Flamingo Merah Jambu', cat: 'terbang' },
+      { id: 54, emoji: '🦚', species: 'Burung Merak', cat: 'terbang' },
+      { id: 55, emoji: '🦜', species: 'Burung Kakak Tua', cat: 'terbang' },
+      { id: 56, emoji: '🦉', species: 'Burung Hantu Bijak', cat: 'terbang' },
+      { id: 57, emoji: '🐧', species: 'Penguin Kutub', cat: 'terbang' },
+      { id: 58, emoji: '🕊️', species: 'Merpati Putih', cat: 'terbang' },
+      { id: 59, emoji: '🦅', species: 'Burung Helang', cat: 'terbang' },
+      { id: 60, emoji: '🐦', species: 'Burung Biru', cat: 'terbang' },
+      { id: 61, emoji: '🦋', species: 'Rama-Rama Cantik', cat: 'terbang' },
+      { id: 62, emoji: '🐝', species: 'Lebah Madu', cat: 'terbang' },
+      { id: 63, emoji: '🐞', species: 'Kumbang Kura-Kura', cat: 'terbang' },
+      { id: 64, emoji: '🐛', species: 'Ulat Bulu Comel', cat: 'terbang' },
+      { id: 65, emoji: '🐌', species: 'Siput Rajin', cat: 'terbang' },
+
+      { id: 66, emoji: '🐢', species: 'Kura-Kura Hijau', cat: 'laut' },
+      { id: 67, emoji: '🐸', species: 'Katak Riang', cat: 'laut' },
+      { id: 68, emoji: '🐊', species: 'Anak Buaya', cat: 'laut' },
+      { id: 69, emoji: '🐬', species: 'Ikan Lumba-Lumba', cat: 'laut' },
+      { id: 70, emoji: '🐳', species: 'Paus Biru', cat: 'laut' },
+      { id: 71, emoji: '🐋', species: 'Anak Paus', cat: 'laut' },
+      { id: 72, emoji: '🦈', species: 'Jerung Comel', cat: 'laut' },
+      { id: 73, emoji: '🐟', species: 'Ikan Emas', cat: 'laut' },
+      { id: 74, emoji: '🐠', species: 'Ikan Badut', cat: 'laut' },
+      { id: 75, emoji: '🐡', species: 'Ikan Buntal', cat: 'laut' },
+      { id: 76, emoji: '🐙', species: 'Sotong Kurita', cat: 'laut' },
+      { id: 77, emoji: '🦑', species: 'Sotong Merah', cat: 'laut' },
+      { id: 78, emoji: '🦀', species: 'Ketam Pantai', cat: 'laut' },
+      { id: 79, emoji: '🦞', species: 'Udang Kara', cat: 'laut' },
+      { id: 80, emoji: '🦐', species: 'Udang Kecil', cat: 'laut' },
+      { id: 81, emoji: '🦭', species: 'Singa Laut Gebu', cat: 'laut' },
+      { id: 82, emoji: '🦦', species: 'Memerang Sungai', cat: 'laut' },
+      { id: 83, emoji: '🦫', species: 'Memerang Kayu', cat: 'laut' },
+      { id: 84, emoji: '🪼', species: 'Obor-Obor Bercahaya', cat: 'laut' },
+      { id: 85, emoji: '🐚', species: 'Siput Laut', cat: 'laut' },
+
+      { id: 86, emoji: '🦕', species: 'Dino Leher Panjang', cat: 'fantasi' },
+      { id: 87, emoji: '🦖', species: 'T-Rex Comel', cat: 'fantasi' },
+      { id: 88, emoji: '🦄', species: 'Unicorn Pelangi', cat: 'fantasi' },
+      { id: 89, emoji: '🐉', species: 'Naga Hijau Baik', cat: 'fantasi' },
+      { id: 90, emoji: '🐲', species: 'Anak Naga', cat: 'fantasi' },
+      { id: 91, emoji: '🦡', species: 'Luak Belang', cat: 'rimba' },
+      { id: 92, emoji: '🦨', species: 'Skunk Gebu', cat: 'rimba' },
+      { id: 93, emoji: '🦬', species: 'Bison Gagah', cat: 'rimba' },
+      { id: 94, emoji: '🐃', species: 'Kerbau Air', cat: 'darat' },
+      { id: 95, emoji: '🦃', species: 'Ayam Belanda', cat: 'terbang' },
+      { id: 96, emoji: '🦤', species: 'Burung Dodo', cat: 'terbang' },
+      { id: 97, emoji: '🦎', species: 'Cicak Hijau', cat: 'rimba' },
+      { id: 98, emoji: '🐍', species: 'Ular Sawa Jinak', cat: 'rimba' },
+      { id: 99, emoji: '🦗', species: 'Cengkerik Nyanyi', cat: 'terbang' },
+      { id: 100, emoji: '🐜', species: 'Semut Rajin', cat: 'terbang' }
+    ];
+
+    const CUTE_NAME_SUGGESTIONS = [
+      'Kiko', 'Mimi', 'Comel', 'Bobi', 'Momo', 'Lulu', 'Bintang', 'Oyen',
+      'Pipi', 'Ciki', 'Toto', 'Nana', 'Simba', 'Coco', 'Snowy', 'Bubu'
+    ];
+
+    let petSelectCategory = 'all';
+    let petSelectSearch = '';
+    let draftPet = {
+      species: state.pet?.species || 'Anak Kancil',
+      emoji: state.pet?.emoji || '🦌',
+      name: state.pet?.name || 'Kiko'
+    };
+
+    function openPetSelectorPage() {
+      playSound('click');
+      draftPet = {
+        species: state.pet?.species || 'Anak Kancil',
+        emoji: state.pet?.emoji || '🦌',
+        name: state.pet?.name || 'Kiko'
+      };
+      currentView = 'pet-select';
+      renderPetSelectorPage();
+    }
+
+    function renderPetSelectorPage() {
+      const header = document.getElementById('mainTopHeader');
+      const banner = document.getElementById('mascotBannerSection');
+      const dock = document.getElementById('tabletBottomDock');
+      if (header) header.classList.add('hidden');
+      if (banner) banner.classList.add('hidden');
+      if (dock) dock.classList.add('hidden');
+
+      const app = document.getElementById('appContainer');
+      if (!app) return;
+
+      const categories = [
+        { id: 'all', label: '🌟 Semua (100)' },
+        { id: 'darat', label: '🏡 Ladang & Jinak' },
+        { id: 'rimba', label: '🌴 Rimba & Safari' },
+        { id: 'terbang', label: '🦋 Burung & Terbang' },
+        { id: 'laut', label: '🌊 Laut & Air' },
+        { id: 'fantasi', label: '🦄 Dino & Fantasi' }
+      ];
+
+      app.innerHTML = `
+        <div class="animate-pop app-shell mx-auto pb-8">
+          <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white rounded-3xl p-4 sm:p-6 mb-5 shadow-xl border-4 border-white text-center relative overflow-hidden">
+            <div class="flex justify-center items-center gap-2 mb-1">
+              <span class="text-3xl sm:text-4xl">🏝️</span>
+              <h1 class="font-display text-2xl sm:text-4xl font-bold drop-shadow">Selamat Datang ke Pulau Bestari!</h1>
+              <span class="text-3xl sm:text-4xl">✨</span>
+            </div>
+            <p class="font-bold text-amber-50 text-sm sm:text-lg">
+              Langkah 1: Pilih haiwan kawan baik kamu (100 pilihan) • Langkah 2: Beri nama comel!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-4 lg:sticky lg:top-4 bg-white border-4 border-sky-300 rounded-3xl p-5 shadow-lg">
+              <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-4">
+                <div class="shrink-0 flex flex-col items-center">
+                  <div id="previewPetBox" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-amber-100 to-sky-100 border-4 border-amber-400 flex items-center justify-center shadow-inner animate-float">
+                    <span id="previewPetEmoji" class="text-6xl sm:text-7xl">${draftPet.emoji}</span>
+                  </div>
+                  <span id="previewPetSpecies" class="mt-2 bg-sky-100 text-sky-900 font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-full">
+                    ${draftPet.species}
+                  </span>
+                </div>
+
+                <div class="flex-1 w-full text-center">
+                  <label for="petNameInput" class="block font-display font-bold text-lg text-slate-800 mb-2">
+                    ✏️ Namakan Haiwan Kamu:
+                  </label>
+                  <div class="flex items-center gap-2 mb-3">
+                    <input id="petNameInput" type="text" maxlength="16" value="${draftPet.name}" oninput="onPetNameInput(this.value)" placeholder="Taip nama comel..." class="flex-1 min-w-0 text-center font-display text-xl sm:text-2xl font-bold text-indigo-950 bg-amber-50 border-4 border-amber-300 focus:border-sky-500 focus:outline-none rounded-2xl px-3 py-2.5" />
+                    <button onclick="randomCuteName()" class="btn-toy btn-sky p-3 rounded-2xl font-display font-bold text-lg shrink-0" title="Nama Rawak">
+                      🎲
+                    </button>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs mb-4">
+                    ${['Kiko', 'Mimi', 'Comel', 'Bobi', 'Momo', 'Bintang', 'Oyen', 'Simba'].map(n => `
+                      <button onclick="pickSuggestedName('${n}')" class="bg-slate-100 hover:bg-amber-200 text-slate-700 font-bold px-2.5 py-1 rounded-full transition">${n}</button>
+                    `).join('')}
+                  </div>
+
+                  <button onclick="confirmPetAndStartGame()" class="btn-toy btn-emerald w-full px-6 py-4 rounded-3xl border-4 border-emerald-200 font-display font-bold text-white flex items-center justify-center gap-3 shadow-xl">
+                    <span class="text-3xl leading-none">🚀</span>
+                    <div class="text-left leading-tight">
+                      <div class="text-xl sm:text-2xl tracking-wide">Mula Bermain!</div>
+                      <div class="text-xs font-extrabold text-emerald-100">Masuk ke Pulau Bestari</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 bg-white/95 border-2 border-slate-200 rounded-3xl p-4 sm:p-5 shadow-md">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap gap-1.5">
+                  ${categories.map(c => `
+                    <button onclick="setPetSelectCategory('${c.id}')" id="petCatBtn-${c.id}" class="px-3 py-2 rounded-xl font-bold text-xs sm:text-sm transition ${petSelectCategory === c.id ? 'bg-amber-400 text-amber-950 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                      ${c.label}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="relative shrink-0">
+                  <input id="petSearchInput" type="text" value="${petSelectSearch}" oninput="onPetSearchInput(this.value)" placeholder="🔍 Cari haiwan (cth: Kucing, Dino)..." class="w-full sm:w-60 border-2 border-slate-300 focus:border-sky-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-bold" />
+                </div>
+              </div>
+
+              <div id="animalsGridContainer" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 xl:grid-cols-7 gap-2.5 max-h-[420px] lg:max-h-[480px] overflow-y-auto p-1"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderAnimalsGrid();
+    }
+
+    function renderAnimalsGrid() {
+      const grid = document.getElementById('animalsGridContainer');
+      if (!grid) return;
+
+      const query = petSelectSearch.trim().toLowerCase();
+      const filtered = CUTE_ANIMALS_100.filter(item => {
+        const matchCat = petSelectCategory === 'all' || item.cat === petSelectCategory;
+        const matchQuery = !query || item.species.toLowerCase().includes(query) || String(item.id) === query;
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 font-bold">Tiada haiwan ditemui untuk carian "${petSelectSearch}". Cuba cari nama lain!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(animal => {
+        const isSelected = draftPet.species === animal.species && draftPet.emoji === animal.emoji;
+        return `
+          <button onclick="selectDraftPet(${animal.id})" class="group relative flex flex-col items-center justify-center p-2.5 rounded-2xl border-3 transition active:scale-95 ${
+            isSelected
+              ? 'bg-amber-100 border-4 border-amber-500 shadow-md scale-[1.03]'
+              : 'bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300'
+          }">
+            <span class="absolute top-1 left-1.5 text-[10px] font-extrabold text-slate-400">#${animal.id}</span>
+            ${isSelected ? '<span class="absolute top-1 right-1 text-xs">✅</span>' : ''}
+            <span class="text-4xl sm:text-5xl my-1 group-hover:scale-110 transition-transform">${animal.emoji}</span>
+            <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 text-center leading-tight line-clamp-2">${animal.species}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setPetSelectCategory(catId) {
+      playSound('click');
+      petSelectCategory = catId;
+      ['all', 'darat', 'rimba', 'terbang', 'laut', 'fantasi'].forEach(id => {
+        const btn = document.getElementById(`petCatBtn-${id}`);
+        if (btn) {
+          btn.className = id === catId
+            ? 'px-3 py-2 rounded-xl font-bold text-xs sm:text-sm transition bg-amber-400 text-amber-950 shadow-sm'
+            : 'px-3 py-2 rounded-xl font-bold text-xs sm:text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+      renderAnimalsGrid();
+    }
+
+    function onPetSearchInput(val) {
+      petSelectSearch = val;
+      renderAnimalsGrid();
+    }
+
+    function selectDraftPet(animalId) {
+      const found = CUTE_ANIMALS_100.find(a => a.id === animalId);
+      if (!found) return;
+      playSound('star');
+      draftPet.species = found.species;
+      draftPet.emoji = found.emoji;
+
+      const emojiEl = document.getElementById('previewPetEmoji');
+      const speciesEl = document.getElementById('previewPetSpecies');
+      const boxEl = document.getElementById('previewPetBox');
+      if (emojiEl) emojiEl.textContent = found.emoji;
+      if (speciesEl) speciesEl.textContent = found.species;
+      if (boxEl) {
+        boxEl.classList.remove('animate-happy');
+        void boxEl.offsetWidth;
+        boxEl.classList.add('animate-happy');
+      }
+      renderAnimalsGrid();
+    }
+
+    function onPetNameInput(val) {
+      draftPet.name = val;
+    }
+
+    function pickSuggestedName(name) {
+      playSound('click');
+      draftPet.name = name;
+      const inp = document.getElementById('petNameInput');
+      if (inp) inp.value = name;
+    }
+
+    function randomCuteName() {
+      playSound('click');
+      const rand = CUTE_NAME_SUGGESTIONS[Math.floor(Math.random() * CUTE_NAME_SUGGESTIONS.length)];
+      pickSuggestedName(rand);
+    }
+
+    function confirmPetAndStartGame() {
+      playSound('win');
+      const cleanName = (draftPet.name || '').trim() || 'Kiko';
+      state.pet = {
+        ...state.pet,
+        chosen: true,
+        species: draftPet.species,
+        emoji: draftPet.emoji,
+        name: cleanName
+      };
+      saveState();
+
+      const header = document.getElementById('mainTopHeader');
+      const banner = document.getElementById('mascotBannerSection');
+      const dock = document.getElementById('tabletBottomDock');
+      if (header) header.classList.remove('hidden');
+      if (banner) banner.classList.remove('hidden');
+      if (dock) dock.classList.remove('hidden');
+
+      currentView = 'home';
+      syncActiveNavIndicators();
+      renderHome();
+      animateMascot('animate-happy');
+      speakText(`Hai kawan! Nama saya ${cleanName} Si ${draftPet.species}! Jom pilih pulau dan mula mengembara!`);
+    }
+
+    function goHome() {
+      playSound('click');
+      currentView = 'home';
+      currentIsland = null;
+      syncActiveNavIndicators();
+      renderHome();
+      speakText("Pilih salah satu daripada tiga pulau untuk bermain!");
+    }
+
+    function renderHome() {
+      const app = document.getElementById('appContainer');
+      if (!app) return;
+
+      const mDone = state.completed.membaca.length;
+      const kDone = state.completed.mengira.length;
+      const wDone = state.completed.menulis.length;
+      const total = mDone + kDone + wDone;
+
+      app.innerHTML = `
+        <div class="animate-pop">
+          <div class="bg-white/90 border-2 border-slate-200 rounded-3xl p-4 mb-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <div class="bg-amber-100 p-3 rounded-2xl text-3xl">🏆</div>
+              <div class="flex-1">
+                <div class="font-display font-bold text-slate-800 text-lg">Kemajuan Pengembaraan: ${total} / 90 Tahap</div>
+                <div class="w-full sm:w-64 bg-slate-200 h-3 rounded-full overflow-hidden mt-1">
+                  <div class="bg-gradient-to-r from-amber-400 to-emerald-500 h-full transition-all duration-500" style="width: ${(total / 90) * 100}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <span class="text-xs font-extrabold text-slate-500 mr-1">PILIH UMUR:</span>
+              <button onclick="quickSetAge('all')" class="px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition ${state.settings.ageFilter === 'all' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">Semua</button>
+              <button onclick="quickSetAge('5')" class="px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition ${state.settings.ageFilter === '5' ? 'bg-rose-500 text-white' : 'bg-rose-100 text-rose-800 hover:bg-rose-200'}">5 Tahun</button>
+              <button onclick="quickSetAge('6')" class="px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition ${state.settings.ageFilter === '6' ? 'bg-sky-600 text-white' : 'bg-sky-100 text-sky-800 hover:bg-sky-200'}">6 Tahun</button>
+              <button onclick="quickSetAge('7')" class="px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition ${state.settings.ageFilter === '7' ? 'bg-emerald-600 text-white' : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'}">7 Tahun</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+            <div onclick="openIsland('membaca')" class="cursor-pointer group bg-gradient-to-b from-rose-100 to-rose-200 border-4 border-rose-400 rounded-3xl p-6 text-center shadow-lg hover:-translate-y-1.5 transition-all">
+              <div class="text-7xl mb-3 group-hover:scale-110 transition-transform animate-float">📖🏝️</div>
+              <span class="bg-rose-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">30 Permainan</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-rose-950 mt-2 mb-1">Pulau Membaca</h2>
+              <p class="text-rose-800 font-bold text-sm mb-4">Kenal huruf, bunyi fonik, cantum suku kata & baca ayat mudah.</p>
+              <div class="bg-white/80 rounded-2xl p-2.5 font-display font-bold text-rose-900">
+                Selesai: ${mDone} / 30 ⭐
+              </div>
+            </div>
+
+            <div onclick="openIsland('mengira')" class="cursor-pointer group bg-gradient-to-b from-sky-100 to-sky-200 border-4 border-sky-400 rounded-3xl p-6 text-center shadow-lg hover:-translate-y-1.5 transition-all">
+              <div class="text-7xl mb-3 group-hover:scale-110 transition-transform animate-float" style="animation-delay: 0.4s">🔢🏞️</div>
+              <span class="bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">30 Permainan</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-sky-950 mt-2 mb-1">Lembah Mengira</h2>
+              <p class="text-sky-800 font-bold text-sm mb-4">Kira objek, nombor 1–20, operasi tambah, tolak & kenal bentuk.</p>
+              <div class="bg-white/80 rounded-2xl p-2.5 font-display font-bold text-sky-900">
+                Selesai: ${kDone} / 30 ⭐
+              </div>
+            </div>
+
+            <div onclick="openIsland('menulis')" class="cursor-pointer group bg-gradient-to-b from-emerald-100 to-emerald-200 border-4 border-emerald-400 rounded-3xl p-6 text-center shadow-lg hover:-translate-y-1.5 transition-all">
+              <div class="text-7xl mb-3 group-hover:scale-110 transition-transform animate-float" style="animation-delay: 0.8s">✏️🏔️</div>
+              <span class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">30 Permainan</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-emerald-950 mt-2 mb-1">Gua Menulis</h2>
+              <p class="text-emerald-800 font-bold text-sm mb-4">Surih garisan, tulis huruf A–Z, nombor 1–10 & eja perkataan.</p>
+              <div class="bg-white/80 rounded-2xl p-2.5 font-display font-bold text-emerald-900">
+                Selesai: ${wDone} / 30 ⭐
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button onclick="openPetRoom()" class="btn-toy btn-amber rounded-3xl p-5 flex items-center justify-between text-left">
+              <div class="flex items-center gap-4">
+                <span class="text-5xl">${state.pet?.emoji || '🦌'}</span>
+                <div>
+                  <div class="font-display text-2xl font-bold">Bilik ${state.pet?.name || 'Kiko'}</div>
+                  <div class="text-sm font-bold opacity-90">Beri makan & pakaikan baju guna bintang!</div>
+                </div>
+              </div>
+              <span class="text-3xl">➡️</span>
+            </button>
+
+            <button onclick="openStickerBook()" class="btn-toy btn-purple rounded-3xl p-5 flex items-center justify-between text-left">
+              <div class="flex items-center gap-4">
+                <span class="text-5xl">📘</span>
+                <div>
+                  <div class="font-display text-2xl font-bold">Buku Pelekat (${state.stickers.length}/12)</div>
+                  <div class="text-sm font-bold opacity-90">Lihat koleksi pelekat ganjaran kamu!</div>
+                </div>
+              </div>
+              <span class="text-3xl">➡️</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function quickSetAge(age) {
+      playSound('click');
+      state.settings.ageFilter = age;
+      saveState();
+      renderHome();
+      const label = age === 'all' ? 'semua umur' : `umur ${age} tahun`;
+      speakText(`Menunjukkan permainan untuk ${label}.`);
+    }
+
+    /* =========================================================================
+       5. ISLAND LEVEL MAP (30 LEVELS PER ISLAND)
+       ========================================================================= */
+    function openIsland(islandKey) {
+      playSound('click');
+      currentView = 'island';
+      currentIsland = islandKey;
+      syncActiveNavIndicators();
+      renderIslandMap(islandKey);
+
+      const titles = {
+        membaca: "Selamat datang ke Pulau Membaca! Pilih nombor tahap untuk mula.",
+        mengira: "Selamat datang ke Lembah Mengira! Pilih nombor tahap untuk mula.",
+        menulis: "Selamat datang ke Gua Menulis! Pilih nombor tahap untuk mula."
+      };
+      speakText(titles[islandKey]);
+    }
+
+    function renderIslandMap(islandKey) {
+      const app = document.getElementById('appContainer');
+      const config = {
+        membaca: { title: "Pulau Membaca", icon: "📖", color: "rose", desc: "30 Tahap Literasi & Suku Kata" },
+        mengira: { title: "Lembah Mengira", icon: "🔢", color: "sky", desc: "30 Tahap Numerasi & Operasi Asas" },
+        menulis: { title: "Gua Menulis", icon: "✏️", color: "emerald", desc: "30 Tahap Surihan & Ejaan" }
+      }[islandKey];
+
+      const levels = LEVELS[islandKey];
+      const completedArr = state.completed[islandKey];
+      const filter = state.settings.ageFilter;
+
+      const renderGroup = (ageNum, groupTitle, badgeText) => {
+        if (filter !== 'all' && filter !== ageNum) return '';
+        const groupLevels = levels.filter(l => l.age === ageNum);
+        const buttonsHtml = groupLevels.map(lvl => {
+          const isDone = completedArr.includes(lvl.id);
+          return `
+            <button onclick="startLevel('${islandKey}', ${lvl.id})" class="btn-toy relative rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center border-4 transition ${
+              isDone
+                ? 'bg-amber-100 border-amber-400 text-amber-950'
+                : `bg-white border-${config.color}-300 text-slate-800 hover:bg-${config.color}-50`
+            }">
+              <span class="font-display text-2xl sm:text-3xl font-bold">${lvl.id}</span>
+              <span class="text-base mt-0.5">${isDone ? '⭐' : '🎯'}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white/90 border-2 border-slate-200 rounded-3xl p-4 sm:p-5 mb-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-display text-xl font-bold text-slate-800">${groupTitle}</h3>
+              <span class="bg-${config.color}-100 text-${config.color}-800 text-xs font-extrabold px-3 py-1 rounded-full">${badgeText}</span>
+            </div>
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2.5 sm:gap-3">
+              ${buttonsHtml}
+            </div>
+          </div>
+        `;
+      };
+
+      app.innerHTML = `
+        <div class="animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <button onclick="goHome()" class="btn-toy bg-white border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-display font-bold text-slate-700 flex items-center gap-2">
+              <span>⬅️</span> Peta Utama
+            </button>
+            <div class="text-center flex-1">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">${config.icon} ${config.title}</h2>
+              <p class="text-xs sm:text-sm font-bold text-slate-600">${config.desc} • Selesai: ${completedArr.length}/30</p>
+            </div>
+            <div class="w-24 hidden sm:block"></div>
+          </div>
+
+          ${renderGroup('5', '🐣 Tahap 1–10: Umur 5 Tahun', 'Asas Permulaan')}
+          ${renderGroup('6', '🐥 Tahap 11–20: Umur 6 Tahun', 'Pertengahan')}
+          ${renderGroup('7', '🦅 Tahap 21–30: Umur 7 Tahun', 'Tahun 1 & Cabaran')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       6. ACTIVE GAMEPLAY CONTROLLERS (MEMBACA, MENGIRA, MENULIS)
+       ========================================================================= */
+    function startLevel(islandKey, levelId) {
+      playSound('click');
+      currentView = 'game';
+      currentIsland = islandKey;
+      currentLevelObj = LEVELS[islandKey].find(l => l.id === levelId);
+      if (!currentLevelObj) return;
+
+      speakText(currentLevelObj.q);
+
+      if (islandKey === 'membaca') renderMembacaGame(currentLevelObj);
+      else if (islandKey === 'mengira') renderMengiraGame(currentLevelObj);
+      else if (islandKey === 'menulis') renderMenulisGame(currentLevelObj);
+    }
+
+    function renderMembacaGame(lvl) {
+      const app = document.getElementById('appContainer');
+      const optsHtml = lvl.options.map((opt) => `
+        <button onclick="checkMembacaAnswer('${opt.replace(/'/g, "\\'")}')" class="btn-toy btn-rose py-5 sm:py-6 px-6 rounded-3xl font-display font-bold text-3xl sm:text-4xl tracking-wide shadow-lg">
+          ${opt}
+        </button>
+      `).join('');
+
+      app.innerHTML = `
+        <div class="animate-pop max-w-4xl mx-auto">
+          <div class="flex justify-between items-center mb-4">
+            <button onclick="openIsland('membaca')" class="btn-toy bg-white border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-display font-bold text-slate-700">
+              ⬅️ Senarai Tahap
+            </button>
+            <span class="bg-rose-500 text-white font-display font-bold px-4 py-1.5 rounded-full text-sm sm:text-base">Membaca • Tahap ${lvl.id}/30</span>
+          </div>
+
+          <div class="bg-white border-4 border-rose-300 rounded-3xl p-6 sm:p-8 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6 text-center">
+              <div class="text-7xl sm:text-8xl lg:text-9xl mb-4 animate-float">${lvl.visual}</div>
+              <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl py-4 px-5">
+                <div class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-rose-950 tracking-wider">${lvl.subVisual}</div>
+              </div>
+            </div>
+
+            <div class="md:col-span-6 grid grid-cols-1 gap-4">
+              <div class="text-center font-display font-bold text-slate-500 text-sm uppercase tracking-wider">Pilih Jawapan Betul:</div>
+              ${optsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkMembacaAnswer(selected) {
+      if (!currentLevelObj) return;
+      if (selected === currentLevelObj.ans) {
+        handleLevelSuccess();
+      } else {
+        playSound('wrong');
+        animateMascot('animate-shake');
+        speakText(`Cuba lagi kawan! ${currentLevelObj.hint}`);
+      }
+    }
+
+    function renderMengiraGame(lvl) {
+      const app = document.getElementById('appContainer');
+      const optsHtml = lvl.options.map(opt => `
+        <button onclick="checkMengiraAnswer('${opt.replace(/'/g, "\\'")}')" class="btn-toy btn-sky py-5 sm:py-6 px-6 rounded-3xl font-display font-bold text-2xl sm:text-3xl shadow-lg">
+          ${opt}
+        </button>
+      `).join('');
+
+      app.innerHTML = `
+        <div class="animate-pop max-w-4xl mx-auto">
+          <div class="flex justify-between items-center mb-4">
+            <button onclick="openIsland('mengira')" class="btn-toy bg-white border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-display font-bold text-slate-700">
+              ⬅️ Senarai Tahap
+            </button>
+            <span class="bg-sky-600 text-white font-display font-bold px-4 py-1.5 rounded-full text-sm sm:text-base">Mengira • Tahap ${lvl.id}/30</span>
+          </div>
+
+          <div class="bg-white border-4 border-sky-300 rounded-3xl p-6 sm:p-8 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 bg-sky-50 border-2 border-sky-200 rounded-2xl p-6 min-h-[180px] flex flex-col items-center justify-center text-center">
+              <div class="text-4xl sm:text-5xl lg:text-6xl leading-relaxed tracking-widest mb-3 break-words">${lvl.visual}</div>
+              <div class="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-sky-900">${lvl.subVisual}</div>
+            </div>
+
+            <div class="md:col-span-5 grid grid-cols-1 gap-4">
+              <div class="text-center font-display font-bold text-slate-500 text-sm uppercase tracking-wider">Pilih Jawapan Betul:</div>
+              ${optsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkMengiraAnswer(selected) {
+      if (!currentLevelObj) return;
+      if (selected === currentLevelObj.ans) {
+        handleLevelSuccess();
+      } else {
+        playSound('wrong');
+        animateMascot('animate-shake');
+        speakText(`Hampir berjaya! ${currentLevelObj.hint}`);
+      }
+    }
+
+    // --- C. GUA MENULIS INTERACTIVE TRACING CANVAS ---
+    let isDrawing = false;
+    let traceStrokeColor = '#10B981';
+    let targetPixels = 0;
+    let targetMask = null;
+    let tracedSet = new Set();
+
+    function renderMenulisGame(lvl) {
+      const app = document.getElementById('appContainer');
+      app.innerHTML = `
+        <div class="animate-pop max-w-4xl mx-auto">
+          <div class="flex justify-between items-center mb-4">
+            <button onclick="openIsland('menulis')" class="btn-toy bg-white border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-display font-bold text-slate-700">
+              ⬅️ Senarai Tahap
+            </button>
+            <span class="bg-emerald-600 text-white font-display font-bold px-4 py-1.5 rounded-full text-sm sm:text-base">Menulis • Tahap ${lvl.id}/30</span>
+          </div>
+
+          <div class="bg-white border-4 border-emerald-300 rounded-3xl p-4 sm:p-6 text-center shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-500 uppercase">Warna Pensel:</span>
+                <button onclick="setTraceColor('#10B981')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-emerald-500 border-2 border-white shadow ring-2 ring-emerald-300 active:scale-90"></button>
+                <button onclick="setTraceColor('#F43F5E')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-rose-500 border-2 border-white shadow ring-2 ring-rose-300 active:scale-90"></button>
+                <button onclick="setTraceColor('#0284C7')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-sky-600 border-2 border-white shadow ring-2 ring-sky-300 active:scale-90"></button>
+                <button onclick="setTraceColor('#F59E0B')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-amber-500 border-2 border-white shadow ring-2 ring-amber-300 active:scale-90"></button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="traceProgressLabel" class="bg-emerald-100 text-emerald-900 font-display font-bold px-3.5 py-1.5 rounded-full text-sm">0% Disurih</span>
+                <button onclick="setupTraceCanvas('${lvl.traceText.replace(/'/g, "\\'")}')" class="bg-slate-100 hover:bg-slate-200 px-3.5 py-1.5 rounded-xl font-bold text-xs sm:text-sm text-slate-700">🔄 Padam</button>
+              </div>
+            </div>
+
+            <div class="relative w-full h-72 sm:h-80 lg:h-96 bg-amber-50/70 border-4 border-dashed border-emerald-400 rounded-2xl overflow-hidden mb-4">
+              <canvas id="traceCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <button onclick="verifyTraceCompletion()" class="btn-toy btn-emerald w-full sm:w-auto px-10 py-4 rounded-2xl font-display font-bold text-xl sm:text-2xl">
+              ✨ Siap Tulis! Semak ✨
+            </button>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => setupTraceCanvas(lvl.traceText), 30);
+    }
+
+    function setTraceColor(hex) {
+      playSound('click');
+      traceStrokeColor = hex;
+    }
+
+    function setupTraceCanvas(text) {
+      const canvas = document.getElementById('traceCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width));
+      canvas.height = Math.max(240, Math.floor(rect.height));
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.save();
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      [0.25, 0.5, 0.75].forEach(ratio => {
+        ctx.beginPath();
+        ctx.moveTo(20, canvas.height * ratio);
+        ctx.lineTo(canvas.width - 20, canvas.height * ratio);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      const fontSize = text.length === 1 ? Math.min(canvas.height * 0.68, 210) : Math.min(canvas.width / (text.length * 0.72), 145);
+      ctx.font = `700 ${fontSize}px 'Fredoka', sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const off = document.createElement('canvas');
+      off.width = canvas.width;
+      off.height = canvas.height;
+      const octx = off.getContext('2d');
+      octx.font = ctx.font;
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.fillStyle = '#000';
+      octx.fillText(text, canvas.width / 2, canvas.height / 2 + 6);
+
+      const imgData = octx.getImageData(0, 0, off.width, off.height).data;
+      targetMask = new Uint8Array(off.width * off.height);
+      targetPixels = 0;
+      for (let i = 0; i < targetMask.length; i++) {
+        if (imgData[i * 4 + 3] > 128) {
+          targetMask[i] = 1;
+          targetPixels++;
+        }
+      }
+      tracedSet.clear();
+      updateTracePercentage();
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 6);
+      ctx.save();
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 8]);
+      ctx.strokeText(text, canvas.width / 2, canvas.height / 2 + 6);
+      ctx.restore();
+
+      const brushRadius = Math.max(18, Math.floor(fontSize * 0.13));
+
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - r.left) * (canvas.width / r.width),
+          y: (clientY - r.top) * (canvas.height / r.height)
+        };
+      };
+
+      const paintAt = (x, y) => {
+        ctx.fillStyle = traceStrokeColor;
+        ctx.beginPath();
+        ctx.arc(x, y, brushRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        const minX = Math.max(0, Math.floor(x - brushRadius));
+        const maxX = Math.min(canvas.width - 1, Math.ceil(x + brushRadius));
+        const minY = Math.max(0, Math.floor(y - brushRadius));
+        const maxY = Math.min(canvas.height - 1, Math.ceil(y + brushRadius));
+        const rSq = brushRadius * brushRadius;
+
+        for (let py = minY; py <= maxY; py += 2) {
+          for (let px = minX; px <= maxX; px += 2) {
+            const dx = px - x;
+            const dy = py - y;
+            if (dx * dx + dy * dy <= rSq) {
+              const idx = py * canvas.width + px;
+              if (targetMask && targetMask[idx] === 1) {
+                tracedSet.add(idx);
+              }
+            }
+          }
+        }
+        updateTracePercentage();
+      };
+
+      let lastPos = null;
+      const startDraw = (e) => {
+        if (e.cancelable) e.preventDefault();
+        isDrawing = true;
+        lastPos = getPos(e);
+        paintAt(lastPos.x, lastPos.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!isDrawing) return;
+        if (e.cancelable) e.preventDefault();
+        const pos = getPos(e);
+        const dist = Math.hypot(pos.x - lastPos.x, pos.y - lastPos.y);
+        const steps = Math.max(1, Math.floor(dist / 4));
+        for (let s = 1; s <= steps; s++) {
+          const ix = lastPos.x + ((pos.x - lastPos.x) * s) / steps;
+          const iy = lastPos.y + ((pos.y - lastPos.y) * s) / steps;
+          paintAt(ix, iy);
+        }
+        lastPos = pos;
+      };
+
+      const endDraw = () => {
+        isDrawing = false;
+        lastPos = null;
+      };
+
+      canvas.onmousedown = startDraw;
+      canvas.onmousemove = moveDraw;
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.ontouchstart = startDraw;
+      canvas.ontouchmove = moveDraw;
+      canvas.ontouchend = endDraw;
+    }
+
+    function getTraceCoveragePercent() {
+      if (!targetPixels) return 0;
+      const estimatedCovered = tracedSet.size * 4;
+      return Math.min(100, Math.round((estimatedCovered / targetPixels) * 100));
+    }
+
+    function updateTracePercentage() {
+      const pct = getTraceCoveragePercent();
+      const lbl = document.getElementById('traceProgressLabel');
+      if (lbl) lbl.textContent = `${pct}% Disurih`;
+    }
+
+    function verifyTraceCompletion() {
+      const pct = getTraceCoveragePercent();
+      if (pct >= 52) {
+        handleLevelSuccess();
+      } else {
+        playSound('wrong');
+        animateMascot('animate-shake');
+        speakText(`Teruskan menyurih garisan huruf sehingga penuh ya! Baru ${pct} peratus.`);
+      }
+    }
+
+    /* =========================================================================
+       7. LEVEL COMPLETION, STARS & STICKER UNLOCKS
+       ========================================================================= */
+    const STICKER_CATALOG = [
+      { id: 's1', emoji: '🌟', name: 'Bintang Pertama', reqText: 'Kumpul 1 Bintang', check: (st) => st.stars >= 1 },
+      { id: 's2', emoji: '📖', name: 'Ulat Buku Cilik', reqText: 'Selesai 5 Tahap Membaca', check: (st) => st.completed.membaca.length >= 5 },
+      { id: 's3', emoji: '🧮', name: 'Pakar Kira-Kira', reqText: 'Selesai 5 Tahap Mengira', check: (st) => st.completed.mengira.length >= 5 },
+      { id: 's4', emoji: '✍️', name: 'Penulis Kemas', reqText: 'Selesai 5 Tahap Menulis', check: (st) => st.completed.menulis.length >= 5 },
+      { id: 's5', emoji: '🚀', name: 'Roket Pantas', reqText: 'Kumpul 15 Bintang', check: (st) => st.stars >= 15 },
+      { id: 's6', emoji: '🦄', name: 'Kuda Unicorn', reqText: 'Selesai 15 Tahap Membaca', check: (st) => st.completed.membaca.length >= 15 },
+      { id: 's7', emoji: '🦖', name: 'Dino Bijak', reqText: 'Selesai 15 Tahap Mengira', check: (st) => st.completed.mengira.length >= 15 },
+      { id: 's8', emoji: '🎨', name: 'Pelukis Hebat', reqText: 'Selesai 15 Tahap Menulis', check: (st) => st.completed.menulis.length >= 15 },
+      { id: 's9', emoji: '👑', name: 'Mahkota Juara', reqText: 'Kumpul 45 Bintang', check: (st) => st.stars >= 45 },
+      { id: 's10', emoji: '🏆', name: 'Jaguh Membaca', reqText: 'Tamat Semua 30 Membaca', check: (st) => st.completed.membaca.length >= 30 },
+      { id: 's11', emoji: '💎', name: 'Permata Matematik', reqText: 'Tamat Semua 30 Mengira', check: (st) => st.completed.mengira.length >= 30 },
+      { id: 's12', emoji: '🌈', name: 'Wira Pulau Bestari', reqText: 'Tamat Semua 90 Tahap!', check: (st) => (st.completed.membaca.length + st.completed.mengira.length + st.completed.menulis.length) >= 90 }
+    ];
+
+    function checkAndUnlockStickers() {
+      let newlyUnlocked = null;
+      STICKER_CATALOG.forEach(stk => {
+        if (!state.stickers.includes(stk.id) && stk.check(state)) {
+          state.stickers.push(stk.id);
+          newlyUnlocked = stk;
+        }
+      });
+      return newlyUnlocked;
+    }
+
+    function handleLevelSuccess() {
+      playSound('win');
+      animateMascot('animate-happy');
+
+      const arr = state.completed[currentIsland];
+      const isFirstTime = !arr.includes(currentLevelObj.id);
+      if (isFirstTime) {
+        arr.push(currentLevelObj.id);
+        state.stars += 1;
+      }
+
+      const newSticker = checkAndUnlockStickers();
+      saveState();
+
+      const celText = document.getElementById('celebrationText');
+      if (celText) {
+        celText.textContent = newSticker
+          ? `Hebat! Kamu juga membuka pelekat baharu: ${newSticker.emoji} ${newSticker.name}!`
+          : `Syabas! Tahap ${currentLevelObj.id} berjaya diselesaikan!`;
+      }
+
+      const nextBtn = document.getElementById('nextLevelBtn');
+      if (nextBtn) {
+        nextBtn.style.display = currentLevelObj.id < 30 ? 'block' : 'none';
+      }
+
+      document.getElementById('celebrationModal')?.classList.remove('hidden');
+      speakText("Tahniah! Jawapan kamu betul dan kamu mendapat satu bintang!");
+    }
+
+    function closeCelebrationToMap() {
+      playSound('click');
+      document.getElementById('celebrationModal')?.classList.add('hidden');
+      openIsland(currentIsland);
+    }
+
+    function goToNextLevel() {
+      playSound('click');
+      document.getElementById('celebrationModal')?.classList.add('hidden');
+      if (currentLevelObj && currentLevelObj.id < 30) {
+        startLevel(currentIsland, currentLevelObj.id + 1);
+      } else {
+        openIsland(currentIsland);
+      }
+    }
+
+    /* =========================================================================
+       8. PET CARE ROOM & STICKER BOOK
+       ========================================================================= */
+    function openPetRoom() {
+      playSound('click');
+      currentView = 'pet';
+      syncActiveNavIndicators();
+      renderPetRoom();
+      const petName = state.pet?.name || 'Kiko';
+      speakText(`Selamat datang ke bilik ${petName}! Gunakan bintang untuk beri makan atau pakaikan aksesori comel.`);
+    }
+
+    function renderPetRoom() {
+      const app = document.getElementById('appContainer');
+      if (!app) return;
+      const petName = state.pet?.name || 'Kiko';
+      const petSpecies = state.pet?.species || 'Anak Kancil';
+      const petEmoji = state.pet?.emoji || '🦌';
+
+      const hats = [
+        { icon: '', label: 'Tiada' },
+        { icon: '👑', label: 'Mahkota' },
+        { icon: '🎩', label: 'Topi Sihir' },
+        { icon: '🧢', label: 'Topi Biru' },
+        { icon: '🎀', label: 'Reben Comel' }
+      ];
+      const necks = [
+        { icon: '', label: 'Tiada' },
+        { icon: '🧣', label: 'Skaf Merah' },
+        { icon: '🏅', label: 'Pingat Emas' },
+        { icon: '🎸', label: 'Gitar Mini' }
+      ];
+
+      app.innerHTML = `
+        <div class="animate-pop max-w-2xl mx-auto">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <button onclick="goHome()" class="btn-toy bg-white border-2 border-slate-300 px-4 py-2 rounded-2xl font-display font-bold text-slate-700">
+              ⬅️ Kembali
+            </button>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-amber-900">🏡 Bilik ${petName}</h2>
+            <button onclick="openPetSelectorPage()" class="btn-toy btn-amber px-3.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm">
+              🔄 Tukar Haiwan
+            </button>
+          </div>
+
+          <div class="bg-white border-4 border-amber-300 rounded-3xl p-6 text-center shadow-xl mb-5">
+            <div class="w-36 h-36 mx-auto rounded-full bg-gradient-to-b from-amber-100 to-orange-200 border-4 border-amber-400 flex flex-col items-center justify-center relative mb-3 animate-float">
+              <span class="absolute -top-4 text-4xl">${state.pet.hat || ''}</span>
+              <span class="text-7xl">${petEmoji}</span>
+              <span class="absolute -bottom-2 text-3xl">${state.pet.neck || ''}</span>
+            </div>
+            <div class="font-display text-xl font-bold text-slate-800">${petName} Si ${petSpecies}</div>
+            <div class="text-sm font-bold text-amber-700 mb-4">Tahap Kegembiraan: ${state.pet.happiness}% ❤️</div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6">
+              <button onclick="feedPet('🍎 Epal Segar', 2)" class="btn-toy btn-emerald p-3 rounded-2xl font-display font-bold">
+                <div class="text-3xl">🍎</div>
+                <div class="text-sm">Epal</div>
+                <div class="text-xs opacity-90">2 ⭐</div>
+              </button>
+              <button onclick="feedPet('🥕 Lobak Manis', 3)" class="btn-toy btn-amber p-3 rounded-2xl font-display font-bold">
+                <div class="text-3xl">🥕</div>
+                <div class="text-sm">Lobak</div>
+                <div class="text-xs opacity-90">3 ⭐</div>
+              </button>
+              <button onclick="feedPet('🍰 Kek Madu', 5)" class="btn-toy btn-rose p-3 rounded-2xl font-display font-bold">
+                <div class="text-3xl">🍰</div>
+                <div class="text-sm">Kek Madu</div>
+                <div class="text-xs opacity-90">5 ⭐</div>
+              </button>
+            </div>
+
+            <div class="text-left bg-amber-50 rounded-2xl p-4 border-2 border-amber-200">
+              <h3 class="font-display font-bold text-amber-900 mb-2">🎩 Pilih Topi & Aksesori (Percuma):</h3>
+              <div class="flex flex-wrap gap-2 mb-3">
+                ${hats.map(h => `
+                  <button onclick="equipAccessory('hat', '${h.icon}')" class="px-3 py-2 rounded-xl border-2 font-bold text-sm ${state.pet.hat === h.icon ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-white border-amber-200'}">
+                    ${h.icon || '🚫'} ${h.label}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${necks.map(n => `
+                  <button onclick="equipAccessory('neck', '${n.icon}')" class="px-3 py-2 rounded-xl border-2 font-bold text-sm ${state.pet.neck === n.icon ? 'bg-sky-400 border-sky-600 text-white' : 'bg-white border-sky-200'}">
+                    ${n.icon || '🚫'} ${n.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function feedPet(foodName, cost) {
+      const petName = state.pet?.name || 'Kiko';
+      if (state.stars < cost) {
+        playSound('wrong');
+        speakText(`Bintang belum cukup untuk membeli ${foodName}. Jom main lagi untuk kumpul bintang!`);
+        return;
+      }
+      playSound('win');
+      state.stars -= cost;
+      state.pet.happiness = Math.min(100, state.pet.happiness + 10);
+      saveState();
+      renderPetRoom();
+      animateMascot('animate-happy');
+      speakText(`Nyam nyam! Sedapnya ${foodName}! Terima kasih kawan, ${petName} sangat gembira!`);
+    }
+
+    function equipAccessory(slot, icon) {
+      playSound('star');
+      const petName = state.pet?.name || 'Kiko';
+      state.pet[slot] = icon;
+      saveState();
+      renderPetRoom();
+      animateMascot('animate-happy');
+      speakText(`Wah, bergayanya ${petName} sekarang!`);
+    }
+
+    function openStickerBook() {
+      playSound('click');
+      currentView = 'stickers';
+      syncActiveNavIndicators();
+      renderStickerBook();
+      speakText("Ini buku pelekat istimewa kamu! Kumpul bintang dan tamatkan tahap untuk membuka semua pelekat.");
+    }
+
+    function renderStickerBook() {
+      const app = document.getElementById('appContainer');
+      const cardsHtml = STICKER_CATALOG.map(stk => {
+        const unlocked = state.stickers.includes(stk.id);
+        return `
+          <div class="rounded-3xl p-4 text-center border-4 transition ${
+            unlocked
+              ? 'bg-gradient-to-b from-purple-50 to-amber-50 border-purple-400 shadow-md'
+              : 'bg-slate-100 border-slate-200 opacity-65'
+          }">
+            <div class="text-5xl mb-2 ${unlocked ? 'animate-float' : 'grayscale'}">${unlocked ? stk.emoji : '🔒'}</div>
+            <div class="font-display font-bold text-base text-slate-800">${stk.name}</div>
+            <div class="text-xs font-bold text-slate-500 mt-1">${unlocked ? '✅ Dibuka!' : stk.reqText}</div>
+          </div>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <div class="animate-pop max-w-3xl mx-auto">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="goHome()" class="btn-toy bg-white border-2 border-slate-300 px-4 py-2 rounded-2xl font-display font-bold text-slate-700">
+              ⬅️ Kembali
+            </button>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-purple-900">📘 Buku Pelekat (${state.stickers.length}/12)</h2>
+            <div class="w-20"></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       9. PARENT DASHBOARD, MATH GATE & SCREEN TIME LIMITER
+       ========================================================================= */
+    let parentMathAnswer = 19;
+    let remainingSeconds = 0;
+    let screenTimerInterval = null;
+
+    function openParentLock() {
+      playSound('click');
+      const a = Math.floor(Math.random() * 10) + 11;
+      const b = Math.floor(Math.random() * 9) + 4;
+      parentMathAnswer = a + b;
+      const qEl = document.getElementById('parentMathQuestion');
+      const inpEl = document.getElementById('parentMathInput');
+      if (qEl) qEl.textContent = `${a} + ${b} = ?`;
+      if (inpEl) inpEl.value = '';
+      document.getElementById('parentGateError')?.classList.add('hidden');
+      document.getElementById('parentGateView')?.classList.remove('hidden');
+      document.getElementById('parentDashboardView')?.classList.add('hidden');
+      document.getElementById('parentModal')?.classList.remove('hidden');
+    }
+
+    function openParentLockFromSleep() {
+      document.getElementById('sleepModal')?.classList.add('hidden');
+      openParentLock();
+    }
+
+    function closeParentModal() {
+      document.getElementById('parentModal')?.classList.add('hidden');
+    }
+
+    function verifyParentGate() {
+      const val = parseInt(document.getElementById('parentMathInput')?.value || '', 10);
+      if (val === parentMathAnswer) {
+        document.getElementById('parentGateView')?.classList.add('hidden');
+        document.getElementById('parentDashboardView')?.classList.remove('hidden');
+        updateParentStats();
+      } else {
+        document.getElementById('parentGateError')?.classList.remove('hidden');
+      }
+    }
+
+    function updateParentStats() {
+      const m = state.completed.membaca.length;
+      const k = state.completed.mengira.length;
+      const w = state.completed.menulis.length;
+
+      const statM = document.getElementById('statMembacaCount');
+      const statK = document.getElementById('statMengiraCount');
+      const statW = document.getElementById('statMenulisCount');
+      if (statM) statM.textContent = `${m}/30`;
+      if (statK) statK.textContent = `${k}/30`;
+      if (statW) statW.textContent = `${w}/30`;
+
+      const barM = document.getElementById('barMembaca');
+      const barK = document.getElementById('barMengira');
+      const barW = document.getElementById('barMenulis');
+      if (barM) barM.style.width = `${(m / 30) * 100}%`;
+      if (barK) barK.style.width = `${(k / 30) * 100}%`;
+      if (barW) barW.style.width = `${(w / 30) * 100}%`;
+
+      ['all', '5', '6', '7'].forEach(age => {
+        const btn = document.getElementById(`ageBtn-${age}`);
+        if (!btn) return;
+        if (state.settings.ageFilter === age) {
+          btn.className = 'age-filter-btn py-2 px-3 rounded-xl font-bold text-sm border-2 bg-amber-400 border-amber-600 text-amber-950';
+        } else {
+          btn.className = 'age-filter-btn py-2 px-3 rounded-xl font-bold text-sm border-2 bg-white border-amber-300 text-amber-900';
+        }
+      });
+
+      const lim = state.settings.screenLimitMinutes;
+      const pStatus = document.getElementById('parentTimerStatus');
+      if (pStatus) pStatus.textContent = lim > 0 ? `${lim} Minit Sehari` : 'Tiada Had';
+
+      const fInput = document.getElementById('familyCodeInput');
+      if (fInput) fInput.value = state.settings.familyCode || '';
+      updateCloudBadge('synced', 'Mod Tablet Luar Talian ✓');
+    }
+
+    function setAgeFilter(age) {
+      state.settings.ageFilter = age;
+      saveState();
+      updateParentStats();
+      refreshCurrentView();
+    }
+
+    function setScreenLimit(mins) {
+      state.settings.screenLimitMinutes = mins;
+      saveState();
+      updateParentStats();
+      startScreenTimer(mins);
+    }
+
+    function startScreenTimer(mins) {
+      if (screenTimerInterval) clearInterval(screenTimerInterval);
+      const bar = document.getElementById('screenTimerBar');
+      if (!mins || mins <= 0) {
+        if (bar) bar.classList.add('hidden');
+        return;
+      }
+      remainingSeconds = mins * 60;
+      if (bar) bar.classList.remove('hidden');
+      updateTimerDisplay();
+
+      screenTimerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(screenTimerInterval);
+          document.getElementById('sleepModal')?.classList.remove('hidden');
+          const petName = state.pet?.name || 'Kiko';
+          speakText(`Masa bermain sudah tamat. ${petName} sudah mengantuk. Jom rehatkan mata!`);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const s = String(remainingSeconds % 60).padStart(2, '0');
+      const txt = document.getElementById('screenTimerText');
+      if (txt) txt.textContent = `${m}:${s}`;
+    }
+
+    function confirmResetProgress() {
+      state = structuredClone(defaultState);
+      saveState();
+      updateParentStats();
+      openPetSelectorPage();
+    }
+
+    // Expose functions to global window scope
+    Object.assign(window, {
+      updateTopUI, totalCompleted, renderHome, renderIslandMap, renderPetRoom, renderStickerBook,
+      openPetSelectorPage, renderPetSelectorPage, setPetSelectCategory, onPetSearchInput,
+      selectDraftPet, onPetNameInput, pickSuggestedName, randomCuteName, confirmPetAndStartGame,
+      goHome, openIsland, startLevel, quickSetAge, toggleFullscreenMode,
+      checkMembacaAnswer, checkMengiraAnswer,
+      setTraceColor, setupTraceCanvas, verifyTraceCompletion,
+      closeCelebrationToMap, goToNextLevel,
+      openPetRoom, feedPet, equipAccessory,
+      openStickerBook,
+      openParentLock, openParentLockFromSleep, closeParentModal, verifyParentGate,
+      setAgeFilter, setScreenLimit, confirmResetProgress,
+      saveToCloudNow, loadFromCloudNow,
+      downloadBackupJSON, handleBackupUpload, downloadProgressReportCSV,
+      toggleAudio, repeatSpeech, mascotGreet, speakText
+    });
+
+    /* =========================================================================
+       10. INITIALIZE APPLICATION ON LOAD
+       ========================================================================= */
+    function bootApp() {
+      updateTopUI();
+      checkAndUnlockStickers();
+      initCloudSync();
+      document.addEventListener('pointerdown', function autoFullscreenOnFirstTap() {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen && window.innerWidth <= 1280) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+        document.removeEventListener('pointerdown', autoFullscreenOnFirstTap);
+      }, { once: true });
+
+      if (!state.pet?.chosen) {
+        openPetSelectorPage();
+      } else {
+        renderHome();
+      }
+      if (state.settings.screenLimitMinutes > 0) {
+        startScreenTimer(state.settings.screenLimitMinutes);
+      }
+    }
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      bootApp();
+    } else {
+      window.addEventListener('DOMContentLoaded', bootApp);
+    }
+  </script>
+</body>
+</html>
